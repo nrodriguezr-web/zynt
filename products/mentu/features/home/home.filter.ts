@@ -34,16 +34,27 @@ export function toggle(f: Filters, area: string, option: string): Filters {
   return { ...f, price: max === f.price ? null : max };
 }
 
-/** Every word of the search must be somewhere in the mentor, in either language. */
-function found(m: Mentor, query: string): boolean {
-  const words = plain(query).split(/\s+/).filter(Boolean);
-  if (!words.length) return true;
+const haystacks = new WeakMap<Mentor, string>();
+
+/** Everything a search can find in a mentor, in both languages. Prepared once per mentor. */
+function haystackOf(m: Mentor): string {
+  const known = haystacks.get(m);
+  if (known !== undefined) return known;
   const industry = INDUSTRIES.find((i) => i.id === m.industry);
   const text = [
     m.name, m.org, m.role.en, m.role.es, m.city.en, m.city.es, m.industry, industry?.en, industry?.es,
     m.level, labelOf(m.level, 'es'), ...m.helps, ...m.helps.map((h) => labelOf(h, 'es')), ...m.keywords,
   ];
   const hay = plain(text.filter(Boolean).join(' | '));
+  haystacks.set(m, hay);
+  return hay;
+}
+
+/** Every word of the search must be somewhere in the mentor. */
+function found(m: Mentor, query: string): boolean {
+  const words = plain(query).split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const hay = haystackOf(m);
   return words.every((w) => hay.includes(w));
 }
 

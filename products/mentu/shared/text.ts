@@ -72,7 +72,7 @@ export function money(amount: number): string {
   return `$${String(Math.round(amount)).replace(/\B(?=(\d{3})+$)/g, '.')}`;
 }
 
-/** Lowercase and without accents, so "Científica" finds "cientifica". */
+/** Lowercase, without accents or apostrophes (straight or curly), so "loreal" finds "L'Oréal". */
 export function plain(text: string): string {
-  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['\u2018\u2019\u02bc`]/g, '').toLowerCase();
 }

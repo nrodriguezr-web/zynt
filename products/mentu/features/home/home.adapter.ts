@@ -52,6 +52,7 @@ function cardOf(m: Mentor, s: HomeState, lang: Lang, words: Record<string, strin
   const minutes = say(words.minutes ?? '', { n: m.minutes });
   const city = m.city[lang];
   const order = [...m.helps].sort((a, b) => Number(s.filters.help.includes(b)) - Number(s.filters.help.includes(a)));
+  const matched = order.filter((h) => s.filters.help.includes(h)).length;
   return {
     id: m.id,
     name: m.name,
@@ -59,10 +60,10 @@ function cardOf(m: Mentor, s: HomeState, lang: Lang, words: Record<string, strin
     org: m.org,
     meta: `${city} · ${say(words.years ?? '', { n: m.years })}`,
     price,
-    priceNote: minutes,
+    priceNote: s.filters.free ? `${minutes} · ${words.freeTomorrow ?? ''}` : minutes,
     label: say(words.cardLabel ?? '', { name: m.name, role: m.role[lang], company: m.org, city, price, minutes: m.minutes }),
     tone: m.tone,
-    tags: order.slice(0, 2).map((h) => ({ label: labelOf(h, lang), matched: s.filters.help.includes(h) })),
+    tags: order.slice(0, Math.max(2, matched)).map((h) => ({ label: labelOf(h, lang), matched: s.filters.help.includes(h) })),
   };
 }
 
@@ -80,17 +81,16 @@ function chipsOf(s: HomeState, lang: Lang, words: Record<string, string>): ChipV
 
 function areasOf(mentors: Mentor[], s: HomeState, lang: Lang, words: Record<string, string>): FilterArea[] {
   const f = s.filters;
-  const option = (area: string, key: string, label: string, checked: boolean) => {
-    const count = resultsWith(mentors, s, area, key);
-    return { key, label, checked, count, disabled: count === 0 && !checked };
-  };
+  const option = (area: string, key: string, label: string, checked: boolean) => ({ key, label, checked, count: resultsWith(mentors, s, area, key) });
   return [
     { key: 'help', label: words.areaHelp ?? '', count: f.help.length, options: TOPICS.map((t) => option('help', t, labelOf(t, lang), f.help.includes(t))) },
     { key: 'level', label: words.areaLevel ?? '', count: f.level.length, options: LEVELS.map((l) => option('level', l, labelOf(l, lang), f.level.includes(l))) },
     { key: 'price', label: words.areaPrice ?? '', count: f.price === null ? 0 : 1, pickOne: true, options: PRICES.map((p) => option('price', p.max === null ? 'any' : String(p.max), p[lang], p.max === f.price)) },
     { key: 'free', label: words.areaAvailability ?? '', count: f.free ? 1 : 0, options: [option('free', 'free', words.freeTomorrow ?? '', f.free)] },
     { key: 'english', label: words.areaLanguage ?? '', count: f.english ? 1 : 0, options: [option('english', 'english', words.speaksEnglish ?? '', f.english)] },
-  ];
+  ]
+    .map((a) => ({ ...a, options: a.options.filter((o) => o.checked || o.count > 0) }))
+    .filter((a) => a.options.length);
 }
 
 /** Turns the mentors, what the person typed and picked, and the phone's language into what Home shows. Pure. */

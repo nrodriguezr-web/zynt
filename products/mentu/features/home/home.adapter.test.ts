@@ -14,6 +14,9 @@ it('R1: every word must match, in both languages, without accents or capitals', 
   expect(total({ query: 'cientifica datos' })).toBe(2);
   expect(total({ query: 'Científica  DATOS' })).toBe(2);
   expect(total({ query: 'astronauta' })).toBe(0);
+  expect(total({ query: 'loreal' })).toBeGreaterThan(0);
+  expect(total({ query: "L’Oréal" })).toBe(total({ query: 'loreal' }));
+  expect(run({ query: "l'oreal gonzalo", shown: 5 }).cards[0]?.name).toBe('Gonzalo Suárez');
 });
 
 it('R2: an industry keeps only its mentors and renames the list', () => {
@@ -88,12 +91,10 @@ it('R8: it shows 30 and says how many are left', () => {
   expect(run({ industry: 'consulting' }).more).toBeNull();
 });
 
-it('R9: no match is empty, and an unmatchable option stays listed but off', () => {
+it('R9: no match is empty', () => {
   expect(run({ query: 'astronauta' }).empty).toBe(true);
   expect(run({}).empty).toBe(false);
   expect(run({ query: 'astronauta' }).count).toBe('0 mentores');
-  const options = run({ query: 'astronauta' }).areas.flatMap((a) => a.options).filter((o) => !o.checked);
-  expect(options.every((o) => o.disabled && o.count === 0)).toBe(true);
 });
 
 it('R10: the same list reads in English or Spanish, and prices read $55.000', () => {
@@ -106,4 +107,27 @@ it('R10: the same list reads in English or Spanish, and prices read $55.000', ()
   expect(run({}, 'en').title).toBe('Mentors for you');
   expect(run({ query: 'astronauta' }, 'en').words.emptyTitle).toBe('No mentors match that');
   expect(run({}, 'en').industries[1]?.label).toBe('Consulting');
+});
+
+it('R13: every matching topic shows, and there are always at least two', () => {
+  const tags = (help: string[]) => run({ query: 'mariana costa', filters: { help } }).cards[0]?.tags.map((t) => t.label);
+  expect(tags([])).toHaveLength(2);
+  expect(tags(['Career plan'])).toEqual(['Plan de carrera', 'Entender el cargo']);
+  expect(tags(['Career plan', 'Choose an industry', 'Understand the job'])).toEqual(['Entender el cargo', 'Plan de carrera', 'Elegir industria']);
+});
+
+it('R14: with "Libre mañana" on, the card says it after the price and minutes', () => {
+  expect(run({ query: 'mariana costa' }).cards[0]?.priceNote).toBe('30 min');
+  expect(run({ query: 'mariana costa', filters: { free: true } }).cards[0]?.priceNote).toBe('30 min · Libre mañana');
+  expect(run({ query: 'mariana costa', filters: { free: true } }, 'en').cards[0]?.priceNote).toBe('30 min · Free tomorrow');
+});
+
+it('R15: options without results are hidden, unless they are on', () => {
+  const options = (state: Pick) => run(state).areas.flatMap((a) => a.options);
+  expect(options({}).length).toBeGreaterThan(20);
+  const none = options({ query: 'astronauta' });
+  expect(none.map((o) => o.label)).toEqual(['Cualquiera']);
+  const on = options({ query: 'astronauta', filters: { level: ['Director'] } }).map((o) => o.label);
+  expect(on).toContain('Dirección');
+  expect(run({ query: 'astronauta' }).areas.map((a) => a.key)).toEqual(['price']);
 });

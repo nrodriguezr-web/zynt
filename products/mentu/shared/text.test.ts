@@ -22,6 +22,7 @@ it('writes prices as $55.000 and fills the holes of a text', () => {
 
 it('ignores accents and capitals', () => {
   expect(plain('Científica DE Datos')).toBe('cientifica de datos');
+  expect(plain('L\'Oréal L’Oréal')).toBe('loreal loreal');
 });
 
 it('has every text in both languages', () => {

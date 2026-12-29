@@ -19,7 +19,7 @@ export function Icon({ name, size = 24, tone = 'ink', filled, stroke = 1.75 }: I
   const { colors } = useTheme();
   const color = colors[tone];
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" accessible={false}>
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
       <Path d={glyphs[name]} stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" fill={filled ? color : 'none'} />
     </Svg>
   );

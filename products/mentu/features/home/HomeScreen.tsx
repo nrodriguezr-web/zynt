@@ -1,6 +1,6 @@
 import {
   AppHeader, Banner, Button, CategoryStrip, EmptyState, FilterChip, FilterSheet, HScroll, IconButton,
-  PersonCard, Row, Screen, ScreenMark, Search, Stack, Text,
+  PersonCard, Row, Screen, ScreenMark, Search, SectionHead, Stack, Text,
 } from '@lab/kit';
 
 import { useHome } from './use-home';
@@ -37,7 +37,7 @@ export function HomeScreen() {
       ) : null}
       <ScreenMark name="list">
         <Stack gap="xs">
-          <Text variant="titleLg" heading>{view.title}</Text>
+          <SectionHead title={view.title} />
           <Text tone="muted">{view.count}</Text>
         </Stack>
       </ScreenMark>
