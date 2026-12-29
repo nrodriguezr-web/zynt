@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm verify)",
+      "Bash(pnpm inspect)",
+      "Bash(pnpm catalog)",
+      "Bash(pnpm report)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm new-product:*)",
+      "Bash(pnpm new-feature:*)",
+      "Bash(pnpm add-component:*)"
+    ],
+    "ask": [
+      "Edit(/zynt.config.json)",
+      "Edit(/tools/**)",
+      "Edit(/.claude/**)",
+      "Edit(/eslint.config.mjs)",
+      "Edit(/jest.config.cjs)",
+      "Edit(/packages/tokens/**)",
+      "Edit(/.github/**)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/verify-on-stop.mjs\"", "timeout": 600 }] }
+    ]
+  }
+}

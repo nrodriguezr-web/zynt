@@ -1,0 +1,16 @@
+{
+  "name": "@lab/kit",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@expo-google-fonts/dm-sans": "catalog:",
+    "@lab/tokens": "workspace:*",
+    "expo-font": "catalog:",
+    "react": "catalog:",
+    "react-native": "catalog:",
+    "react-native-safe-area-context": "catalog:",
+    "react-native-svg": "catalog:"
+  }
+}

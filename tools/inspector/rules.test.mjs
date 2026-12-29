@@ -1,0 +1,79 @@
+// Each test breaks a rule on purpose and checks that the inspector notices.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { featureFiles, productFiles } from '../templates.mjs';
+import { inspect } from './rules.mjs';
+
+const config = { ...JSON.parse(readFileSync(new URL('../../zynt.config.json', import.meta.url), 'utf8')), exceptions: [] };
+const HOME = 'products/demo/features/home/HomeScreen.tsx';
+const base = () => new Map(Object.entries({
+  'packages/tokens/src/index.ts': 'export const space = 1;',
+  'packages/kit/src/index.ts': 'export const Screen = 1;',
+  'packages/blocks/src/index.ts': 'export {};',
+  ...productFiles({ slug: 'demo', name: 'Demo', today: '2026-01-01', theme: 'lab' }),
+  ...featureFiles({ product: 'demo', feature: 'home', Pascal: 'Home', camel: 'home' }),
+}));
+const rulesIn = (change, extra = {}) => {
+  const files = base();
+  change(files);
+  return inspect({ files, config: { ...config, ...extra } }).problems.map((p) => p.rule);
+};
+const prepend = (file, line) => (files) => files.set(file, `${line}\n${files.get(file)}`);
+const caught = (name, rule, change, extra) => test(name, () => assert.ok(rulesIn(change, extra).includes(rule), `expected ${rule}`));
+const fine = (name, change) => test(name, () => assert.deepEqual(rulesIn(change), []));
+
+fine('a freshly generated product is clean', () => {});
+fine('Platform is allowed', prepend(HOME, "import { Platform } from 'react-native';\nexport const os = Platform.OS;"));
+fine('a screen may use the types of its adapter', prepend(HOME, "import type { HomeView } from './home.adapter';"));
+
+caught('raw View in a screen', 'raw-ui', prepend(HOME, "import { View } from 'react-native';"));
+caught('renamed View', 'raw-ui', prepend(HOME, "import { View as Box } from 'react-native';"));
+caught('whole react-native', 'raw-ui', prepend(HOME, "import * as RN from 'react-native';"));
+caught('View through require', 'raw-ui', prepend(HOME, "const { View } = require('react-native');"));
+caught('View through re-export', 'raw-ui', prepend(HOME, "export { View } from 'react-native';"));
+caught('an HTML tag', 'raw-ui', prepend(HOME, 'export const X = () => <div />;'));
+caught('UI hidden in shared/', 'raw-ui', (f) => f.set('products/demo/shared/Box.tsx', 'export const Box = 1;'));
+caught('another UI library', 'unknown-package', prepend(HOME, "import { Card } from 'react-native-paper';"));
+caught('an inline style', 'no-style', (f) => f.set(HOME, f.get(HOME).replace('<AppCard>', '<AppCard style={{ padding: 13 }}>')));
+caught('a hardcoded color', 'no-raw-color', prepend(HOME, "export const pink = '#ff00aa';"));
+caught('reading data from a screen', 'data-path', prepend(HOME, "import { loadHome } from './home.source';"));
+caught('an adapter that loads data', 'data-path', prepend('products/demo/features/home/home.adapter.ts', "import { loadHome } from './home.source';"));
+caught('reaching inside the kit', 'import-direction', prepend(HOME, "import { useTheme } from '@lab/kit/src/internal/theme';"));
+caught('reaching the kit by path', 'import-direction', prepend(HOME, "import { useTheme } from '../../../../packages/kit/src/internal/theme';"));
+caught('the kit importing a block', 'import-direction', prepend('packages/kit/src/index.ts', "import '@zynt/blocks';"));
+caught('one feature importing another', 'import-direction', (f) => {
+  for (const [k, v] of Object.entries(featureFiles({ product: 'demo', feature: 'budgets', Pascal: 'Budgets', camel: 'budgets' }))) f.set(k, v);
+  prepend(HOME, "import { BudgetsScreen } from '../budgets';")(f);
+});
+caught('one product importing another', 'import-direction', (f) => {
+  for (const [k, v] of Object.entries(featureFiles({ product: 'other', feature: 'home', Pascal: 'Home', camel: 'home' }))) f.set(k, v);
+  prepend(HOME, "import { HomeScreen as Other } from '../../../other/features/home';")(f);
+});
+caught('a screen without a test', 'missing-test', (f) => f.delete(HOME.replace('.tsx', '.test.tsx')));
+caught('a test that checks nothing', 'missing-test', (f) => f.set(HOME.replace('.tsx', '.test.tsx'), "it('works', () => {});"));
+caught('a skipped test', 'no-bypass', prepend(HOME.replace('.tsx', '.test.tsx'), "it.skip('later', () => {});"));
+caught('a lint rule switched off', 'no-bypass', prepend(HOME, '// eslint-disable-next-line'));
+caught('a hidden type error', 'no-bypass', prepend(HOME, '// @ts-ignore'));
+caught('a file that is too long', 'file-size', (f) => f.set(HOME, f.get(HOME) + '\n'.repeat(210)));
+caught('a feature that is too big', 'feature-size', prepend('products/demo/features/home/use-home.ts', `// ${'x'.repeat(130_000)}`));
+caught('a file nobody uses', 'dead-code', (f) => f.set('products/demo/features/home/old.ts', 'export const old = 1;'));
+caught('a feature that is not listed', 'product-shape', (f) => {
+  for (const [k, v] of Object.entries(featureFiles({ product: 'demo', feature: 'budgets', Pascal: 'Budgets', camel: 'budgets' }))) f.set(k, v);
+});
+caught('building on an unfinished spec', 'spec-first', (f) => {
+  for (const [k, v] of Object.entries(featureFiles({ product: 'demo', feature: 'budgets', Pascal: 'Budgets', camel: 'budgets' }))) f.set(k, v);
+});
+caught('the same component in two features', 'promote-on-second-use', (f) => {
+  f.set('products/demo/features/home/Badge.tsx', 'export const Badge = 1;');
+  f.set('products/demo/features/budgets/Badge.tsx', 'export const Badge = 1;');
+});
+caught('a guide that grows', 'guide-size', (f) => f.set('AGENTS.md', 'line\n'.repeat(61)));
+caught('an exception without a reason', 'exceptions', () => {}, { exceptions: [{ rule: 'raw-ui', file: HOME }] });
+caught('an exception nobody needs', 'exceptions', () => {}, { exceptions: [{ rule: 'raw-ui', file: HOME, reason: 'old' }] });
+test('an exception with a reason is honored and counted', () => {
+  const files = base();
+  prepend(HOME, "import { View } from 'react-native';")(files);
+  const r = inspect({ files, config: { ...config, exceptions: [{ rule: 'raw-ui', file: HOME, reason: 'Map library needs it' }] } });
+  assert.deepEqual([r.problems.length, r.exceptions], [0, 1]);
+});

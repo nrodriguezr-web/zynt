@@ -1,0 +1,12 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "noUnusedLocals": true,
+    "noUncheckedIndexedAccess": true,
+    "types": ["jest"]
+  },
+  "include": ["packages/**/*.ts", "packages/**/*.tsx", "products/**/*.ts", "products/**/*.tsx"],
+  "exclude": ["node_modules", "**/node_modules", "**/dist", "**/.expo"]
+}

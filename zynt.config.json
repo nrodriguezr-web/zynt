@@ -1,0 +1,24 @@
+{
+  "limits": {
+    "maxLinesPerFile": 200,
+    "maxTokensPerFeature": 30000,
+    "maxLinesPerGuide": 60
+  },
+  "reactNativeAllowed": ["Platform", "Linking", "Keyboard", "AppState"],
+  "allowedPackages": {
+    "products": [
+      "react",
+      "expo-router",
+      "expo-status-bar",
+      "@lab/kit",
+      "@zynt/blocks",
+      "@tanstack/react-query",
+      "@supabase/supabase-js",
+      "zustand",
+      "zod"
+    ],
+    "blocks": ["react", "@lab/kit", "@tanstack/react-query", "zod"],
+    "tests": ["@testing-library/react-native"]
+  },
+  "exceptions": []
+}
