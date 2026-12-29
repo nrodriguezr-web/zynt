@@ -15,7 +15,7 @@ Zynt is one repo that makes many products from the same parts. LAB is its design
 ## Read only this
 
 1. `products/<name>/SPEC.md`
-2. The one feature folder you are changing
+2. The one feature folder you are changing, its `SPEC.md` first
 3. `packages/kit/CATALOG.md`, never the kit's source, unless you are changing the kit
 
 ## How work happens
@@ -23,6 +23,7 @@ Zynt is one repo that makes many products from the same parts. LAB is its design
 - One feature per session.
 - New things come from a command: `pnpm new-product`, `pnpm new-feature`, `pnpm add-component`.
 - Missing a UI piece? Add it to the kit first, then use it.
+- A feature's `SPEC.md` says how it works today. Behavior changes? Overwrite the rule in the same change, and name its test after it: `R1: ...`.
 - Data path: source, adapter, hook, screen.
 - Routes in `app/` only point to a screen.
 - Code is in English. What people read is in the product's language.

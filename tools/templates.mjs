@@ -13,6 +13,23 @@ export const ${name} = createTheme({
 export function featureFiles({ product, feature, Pascal, camel }) {
   const dir = `products/${product}/features/${feature}`;
   return {
+    [`${dir}/SPEC.md`]: `# ${Pascal.replace(/([a-z])([A-Z])/g, '$1 $2')}
+
+Purpose: TODO: what people can do here, and why it matters.
+
+## Rules
+
+- R1: When there are items, each one is a row.
+- R2: When there are no items, the list is empty.
+
+## Out
+
+- TODO: what this feature does not do.
+
+## Decisions
+
+None yet.
+`,
     [`${dir}/index.ts`]: `export { ${Pascal}Screen } from './${Pascal}Screen';\n`,
     [`${dir}/${feature}.source.ts`]: `// Where the data comes from. Sample data until the prototype is approved.
 export interface ${Pascal}Data {
@@ -36,12 +53,12 @@ export function to${Pascal}View(data: ${Pascal}Data): ${Pascal}View {
 `,
     [`${dir}/${feature}.adapter.test.ts`]: `import { to${Pascal}View } from './${feature}.adapter';
 
-it('turns each item into a row', () => {
+it('R1: turns each item into a row', () => {
   const view = to${Pascal}View({ items: [{ id: '1', name: 'Uno', amount: 7 }] });
   expect(view.rows).toEqual([{ id: '1', title: 'Uno', end: '7' }]);
 });
 
-it('handles no items', () => {
+it('R2: handles no items', () => {
   expect(to${Pascal}View({ items: [] }).rows).toEqual([]);
 });
 `,
@@ -77,7 +94,7 @@ export function ${Pascal}Screen() {
 
 import { ${Pascal}Screen } from './${Pascal}Screen';
 
-it('shows its rows', async () => {
+it('R1: shows its rows', async () => {
   await render(<${Pascal}Screen />);
   expect(screen.getByText('Ejemplo')).toBeTruthy();
 });

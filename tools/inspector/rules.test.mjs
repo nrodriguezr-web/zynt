@@ -64,6 +64,16 @@ caught('a feature that is not listed', 'product-shape', (f) => {
 caught('building on an unfinished spec', 'spec-first', (f) => {
   for (const [k, v] of Object.entries(featureFiles({ product: 'demo', feature: 'budgets', Pascal: 'Budgets', camel: 'budgets' }))) f.set(k, v);
 });
+const SPEC = 'products/demo/features/home/SPEC.md';
+caught('a feature without a spec', 'spec-first', (f) => f.delete(SPEC));
+caught('a second feature with an unfinished spec', 'spec-first', (f) => {
+  f.set('products/demo/SPEC.md', '# Demo');
+  for (const [k, v] of Object.entries(featureFiles({ product: 'demo', feature: 'budgets', Pascal: 'Budgets', camel: 'budgets' }))) f.set(k, v);
+});
+caught('a spec without rules', 'spec-tests', (f) => f.set(SPEC, '# Home'));
+caught('a rule without a test', 'spec-tests', (f) => f.set(SPEC, f.get(SPEC).replace('- R2', '- R3: When it rains, it says so.\n- R2')));
+caught('the same rule twice', 'spec-tests', (f) => f.set(SPEC, f.get(SPEC).replace('- R2', '- R1: An older version.\n- R2')));
+caught('a test for a rule that is gone', 'spec-tests', (f) => f.set(SPEC, f.get(SPEC).replace(/- R2.*\n/, '')));
 caught('the same component in two features', 'promote-on-second-use', (f) => {
   f.set('products/demo/features/home/Badge.tsx', 'export const Badge = 1;');
   f.set('products/demo/features/budgets/Badge.tsx', 'export const Badge = 1;');
