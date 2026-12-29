@@ -1,18 +1,33 @@
 // Everything a product can use. pnpm add-component adds the line for a new one.
 export * from './AppCard/AppCard';
 export * from './AppHeader/AppHeader';
+export * from './Banner/Banner';
 export * from './BottomSheet/BottomSheet';
 export * from './Button/Button';
+export * from './CategoryStrip/CategoryStrip';
+export * from './Checkbox/Checkbox';
+export * from './EmptyState/EmptyState';
+export * from './FilterChip/FilterChip';
+export * from './FilterSheet/FilterSheet';
+export * from './GlowBackground/GlowBackground';
+export * from './HScroll/HScroll';
 export * from './Icon/Icon';
+export * from './IconButton/IconButton';
 export * from './Input/Input';
 export * from './List/List';
+export * from './Orb/Orb';
+export * from './PersonCard/PersonCard';
 export * from './Row/Row';
 export * from './Screen/Screen';
+export * from './Search/Search';
 export * from './SectionHead/SectionHead';
 export * from './Stack/Stack';
 export * from './Stat/Stat';
+export * from './TabBar/TabBar';
+export * from './Tag/Tag';
 export * from './Text/Text';
 
 export { useLabFonts } from './internal/fonts';
 export { LabProvider, type LabProviderProps } from './internal/theme';
+export type { Category } from './internal/tones';
 export { defineProduct, type ProductConfig } from './product';

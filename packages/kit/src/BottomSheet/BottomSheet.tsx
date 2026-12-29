@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, space } from '@lab/tokens';
 
 import { Icon } from '../Icon/Icon';
+import { useReducedMotion } from '../internal/motion';
 import { useTheme } from '../internal/theme';
 import { Text } from '../Text/Text';
 
@@ -15,19 +16,21 @@ export interface BottomSheetProps {
   children: ReactNode;
   actions?: ReactNode;
   closeLabel?: string;
+  full?: boolean;
 }
 
-/** A panel that rises over the screen for one short task. actions stay pinned at the bottom. */
-export function BottomSheet({ open, title, onClose, children, actions, closeLabel = 'Close' }: BottomSheetProps) {
+/** A panel that rises over the screen for one short task. actions stay pinned at the bottom. full is tall and edge to edge, for content that scrolls on its own. */
+export function BottomSheet({ open, title, onClose, children, actions, closeLabel = 'Close', full }: BottomSheetProps) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  const reduced = useReducedMotion();
   return (
-    <Modal animationType="slide" onRequestClose={onClose} transparent visible={open}>
+    <Modal animationType={reduced ? 'none' : 'slide'} onRequestClose={onClose} transparent visible={open}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.fill}>
         <Pressable accessible={false} onPress={onClose} style={[styles.scrim, { backgroundColor: colors.scrim }]} />
-        <View accessibilityViewIsModal style={[styles.card, { backgroundColor: colors.page, paddingBottom: space.lg + insets.bottom }]}>
+        <View accessibilityViewIsModal style={[styles.card, full && styles.tall, { backgroundColor: colors.page, paddingBottom: space.lg + insets.bottom }]}>
           <View style={[styles.grab, { backgroundColor: colors.borderStrong }]} />
-          <View style={styles.head}>
+          <View style={[styles.head, full && styles.tallHead]}>
             <View style={styles.title}>
               <Text variant="displayLg" heading>{title}</Text>
             </View>
@@ -35,10 +38,14 @@ export function BottomSheet({ open, title, onClose, children, actions, closeLabe
               <Icon name="close" size={20} />
             </Pressable>
           </View>
-          <ScrollView keyboardShouldPersistTaps="handled" style={styles.body} contentContainerStyle={styles.content}>
-            {children}
-          </ScrollView>
-          {actions}
+          {full ? (
+            <View style={[styles.panes, { borderColor: colors.hairline }]}>{children}</View>
+          ) : (
+            <ScrollView keyboardShouldPersistTaps="handled" style={styles.body} contentContainerStyle={styles.content}>
+              {children}
+            </ScrollView>
+          )}
+          {full && actions ? <View style={styles.tallFoot}>{actions}</View> : actions}
         </View>
       </KeyboardAvoidingView>
     </Modal>
@@ -49,6 +56,10 @@ const styles = StyleSheet.create({
   fill: { flex: 1, justifyContent: 'flex-end' },
   scrim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
   card: { width: '100%', maxWidth: 560, maxHeight: '92%', alignSelf: 'center', gap: space.lg, paddingHorizontal: space.base, paddingTop: space.sm, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl },
+  tall: { height: '88%', gap: 0, paddingHorizontal: 0 },
+  tallHead: { padding: space.base },
+  tallFoot: { paddingHorizontal: space.base, paddingTop: space.base },
+  panes: { flex: 1, minHeight: 0, borderTopWidth: 1, borderBottomWidth: 1 },
   grab: { width: 40, height: 4, borderRadius: 2, alignSelf: 'center' },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   title: { flex: 1, minWidth: 0 },

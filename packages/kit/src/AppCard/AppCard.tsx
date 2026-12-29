@@ -15,12 +15,13 @@ export interface AppCardProps {
   action?: ReactNode;
   onPress?: () => void;
   label?: string;
+  outline?: boolean;
 }
 
-/** A floating surface for one idea. With onPress the whole card is a button; give it a label. */
-export function AppCard({ children, title, note, action, onPress, label }: AppCardProps) {
+/** A floating surface for one idea. With onPress the whole card is a button; give it a label. outline swaps the shadow for a thin line, for long lists of cards. */
+export function AppCard({ children, title, note, action, onPress, label, outline }: AppCardProps) {
   const { colors, scheme } = useTheme();
-  const surface = [styles.card, { backgroundColor: colors.surfaceCard, boxShadow: shadow.float[scheme] }];
+  const surface = [styles.card, { backgroundColor: colors.surfaceCard }, outline ? { borderWidth: 1, borderColor: colors.hairline } : { boxShadow: shadow.float[scheme] }];
   const side = action ?? (note ? <Text variant="captionSm" tone="muted">{note}</Text> : null);
   const body = (
     <Stack>
