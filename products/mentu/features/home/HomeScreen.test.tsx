@@ -4,10 +4,11 @@ import { HomeScreen } from './HomeScreen';
 
 const mockPush = jest.fn();
 const mockStop = jest.fn();
+const mockFocused = jest.fn(() => true);
 const mockListen = jest.fn<() => void, [string, () => void]>(() => mockStop);
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush }),
-  useNavigation: () => ({ addListener: mockListen }),
+  useNavigation: () => ({ addListener: mockListen, isFocused: mockFocused }),
 }));
 
 const locale = (name: string) => jest.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockReturnValue({ locale: name } as Intl.ResolvedDateTimeFormatOptions);
@@ -140,6 +141,11 @@ it('R11: tapping Inicio on Home takes the list back to the top', async () => {
   scrollTo.mockClear();
   await act(async () => press?.());
   expect(scrollTo).toHaveBeenCalledWith({ y: 0, animated: true });
+  // Coming back from another tab is not a tap on the current one.
+  scrollTo.mockClear();
+  mockFocused.mockReturnValueOnce(false);
+  await act(async () => press?.());
+  expect(scrollTo).not.toHaveBeenCalled();
 });
 
 it('R12: the heart opens Saved and a mentor opens its own screen', async () => {

@@ -8,7 +8,7 @@ import { toHomeView } from './home.adapter';
 import { NO_FILTERS, PAGE, START, toggle, type Filters, type HomeState } from './home.filter';
 import { loadHome } from './home.source';
 
-type TabEvents = { addListener: (event: 'tabPress', listener: () => void) => () => void };
+type TabEvents = { isFocused: () => boolean; addListener: (event: 'tabPress', listener: () => void) => () => void };
 
 export function useHome() {
   const router = useRouter();
@@ -20,8 +20,10 @@ export function useHome() {
   const [sheet, setSheet] = useState(false);
   const view = useMemo(() => toHomeView(data, state, lang), [data, state, lang]);
 
-  // R11: the tab bar says when Inicio is pressed.
-  useEffect(() => navigation.addListener('tabPress', () => screen.current?.scrollToTop()), [navigation]);
+  // R11: the tab bar says when Inicio is pressed. Coming from another tab keeps the place in the list.
+  useEffect(() => navigation.addListener('tabPress', () => {
+    if (navigation.isFocused()) screen.current?.scrollToTop();
+  }), [navigation]);
 
   const change = (next: Partial<HomeState>) => setState((s) => ({ ...s, shown: PAGE, ...next }));
   const filter = (make: (f: Filters) => Filters) => setState((s) => ({ ...s, shown: PAGE, filters: make(s.filters) }));

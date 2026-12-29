@@ -19,6 +19,7 @@ Purpose: find the right mentor among many, by searching, picking an industry or 
 - R13: When I filter by topics, each card shows every topic that matches. With none or one matching, it still shows two topics.
 - R14: When "Libre mañana" is on, each card says it after the price and the minutes.
 - R15: When an option in the filters has no results, it is hidden, unless it is already on.
+- R16: When I open a mentor and come back, my search, my filters and my place in the list are as I left them.
 
 ## Out
 
