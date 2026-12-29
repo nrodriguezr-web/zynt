@@ -5,7 +5,7 @@ Import from `@lab/kit`. No component takes a style.
 
 ## AppCard
 
-A floating surface for one idea. With onPress the whole card is a button; give it a label.
+A floating surface for one idea. With onPress the whole card is a button; give it a label. outline swaps the shadow for a thin line, for long lists of cards.
 
 - `children: ReactNode`
 - `title?: string`
@@ -13,6 +13,7 @@ A floating surface for one idea. With onPress the whole card is a button; give i
 - `action?: ReactNode`
 - `onPress?: () => void`
 - `label?: string`
+- `outline?: boolean`
 
 ## AppHeader
 
@@ -24,9 +25,19 @@ The top of a screen. brand shows the arch and the app name on the first screen; 
 - `backLabel?: string`
 - `actions?: ReactNode`
 
+## Banner
+
+A tinted card that invites somewhere. The whole card is the button. Several go in an HScroll.
+
+- `title: string`
+- `children: string`
+- `icon: IconName`
+- `tone: 'app' | Category`
+- `onPress: () => void`
+
 ## BottomSheet
 
-A panel that rises over the screen for one short task. actions stay pinned at the bottom.
+A panel that rises over the screen for one short task. actions stay pinned at the bottom. full is tall and edge to edge, for content that scrolls on its own.
 
 - `open: boolean`
 - `title: string`
@@ -34,6 +45,7 @@ A panel that rises over the screen for one short task. actions stay pinned at th
 - `children: ReactNode`
 - `actions?: ReactNode`
 - `closeLabel?: string`
+- `full?: boolean`
 
 ## Button
 
@@ -48,14 +60,88 @@ Something to do. One primary per screen. Verb first, one or two words. label is 
 - `disabled?: boolean`
 - `label?: string`
 
+## CategoryStrip
+
+Browse a list by category: a sideways row of icons over words that reaches both edges of the phone. filters adds the first button: text is its word, label what screen readers say, count how many are on. Goes straight inside Screen.
+
+- `items: CategoryItem[]`
+- `current: string`
+- `onChange: (key: string) => void`
+- `label: string`
+- `filters?: CategoryFilters`
+
+## Checkbox
+
+A choice and its words; the whole line is the button. kind one is round, for picking a single option. count is the muted number on the right.
+
+- `children: string`
+- `checked: boolean`
+- `onChange: (checked: boolean) => void`
+- `kind?: 'many' | 'one'`
+- `count?: number`
+- `disabled?: boolean`
+
+## EmptyState
+
+What a list says when nothing matches. Put the button that fixes it right under it.
+
+- `title: string`
+- `text: string`
+
+## FilterChip
+
+A filter that is on, above a list. Tapping it removes it; label says so for screen readers.
+
+- `children: string`
+- `label: string`
+- `onRemove: () => void`
+
+## FilterSheet
+
+Filters for a long list: areas on the left with how many are on, their options with their results on the right. pickOne makes an area single choice. applyLabel says what people get, like how many results.
+
+- `open: boolean`
+- `title: string`
+- `areas: FilterArea[]`
+- `onToggle: (area: string, option: string) => void`
+- `onClear: () => void`
+- `onApply: () => void`
+- `onClose: () => void`
+- `clearLabel: string`
+- `applyLabel: string`
+- `closeLabel: string`
+
+## GlowBackground
+
+The soft color behind the top of a screen: solid for 70px, gone by 200. Screen draws it with glow; use that.
+
+
+
+## HScroll
+
+Cards in a sideways row that stops card by card, with dots under it and the next card peeking in. It reaches both edges of the phone. Goes straight inside Screen.
+
+- `children: ReactNode`
+- `label: string`
+
 ## Icon
 
-A LAB glyph. It is decoration: the words beside it carry the meaning.
+A LAB glyph. It is decoration: the words beside it carry the meaning. Below 24 a thicker stroke keeps the line visible.
 
 - `name: IconName`
 - `size?: number`
 - `tone?: TextTone`
 - `filled?: boolean`
+- `stroke?: number`
+
+## IconButton
+
+A round button with only an icon. label is what it does, for screen readers. outline is for the page, circle for inside another control.
+
+- `icon: IconName`
+- `label: string`
+- `onPress: () => void`
+- `variant?: 'outline' | 'circle'`
 
 ## Input
 
@@ -88,6 +174,29 @@ One line of a List. end is the value on the right, meta the small text under it.
 - `meta?: string`
 - `onPress?: () => void`
 
+## Orb
+
+The one floating round action of a screen: it opens the assistant. It lives in the TabBar.
+
+- `label: string`
+- `onPress: () => void`
+
+## PersonCard
+
+A person in a list. Without a photo it shows their initials. meta is place and years; send one or two tags; matched marks the ones that fit a filter. label reads the whole card to screen readers.
+
+- `name: string`
+- `role: string`
+- `org: string`
+- `meta: string`
+- `price: string`
+- `priceNote: string`
+- `label: string`
+- `onPress: () => void`
+- `tone?: Category`
+- `photo?: string`
+- `tags?: PersonTag[]`
+
 ## Row
 
 Puts things side by side. between pushes them to the edges; equal gives each the same width.
@@ -100,11 +209,31 @@ Puts things side by side. between pushes them to the edges; equal gives each the
 
 ## Screen
 
-The frame of every screen: safe areas, gutters, scroll. header stays on top, footer stays at the bottom.
+The frame of every screen: safe areas, gutters, scroll. header stays on top, footer stays at the bottom. glow colors the top; tabBar leaves room for a floating TabBar. ref gives scrollToTop() and scrollToMark(name), for a ScreenMark.
 
 - `children: ReactNode`
 - `header?: ReactNode`
 - `footer?: ReactNode`
+- `glow?: boolean`
+- `tabBar?: boolean`
+- `ref?: Ref<ScreenHandle>`
+
+## ScreenMark
+
+A section the Screen can scroll to by name. Goes straight inside Screen.
+
+- `name: string`
+- `children: ReactNode`
+
+## Search
+
+The one search field. It sits centered and opens to the left while someone types. label says what can be searched, for screen readers.
+
+- `value: string`
+- `onChange: (value: string) => void`
+- `placeholder: string`
+- `label: string`
+- `clearLabel: string`
 
 ## SectionHead
 
@@ -130,13 +259,31 @@ One number with its label. size lg is the loud figure of a screen. tone good or 
 - `tone?: 'ink' | 'good' | 'bad'`
 - `size?: 'md' | 'lg'`
 
+## TabBar
+
+The floating bar at the bottom, with 3 or 4 sections of one short word and an optional Orb. onPress also runs for the current tab. Give Screen tabBar so nothing hides under it.
+
+- `items: TabItem[]`
+- `current: string`
+- `onPress: (key: string) => void`
+- `label: string`
+- `orb?: OrbProps`
+
+## Tag
+
+One small label for a topic or a category. neutral is filled; outline is the quieter one, for the topics that match a filter.
+
+- `children: string`
+- `variant?: 'neutral' | 'outline'`
+
 ## Text
 
-All words on screen. heading marks a title for screen readers; tabular lines up digits.
+All words on screen. heading marks a title for screen readers; tabular lines up digits. weight changes the variant's own, to stress a word or to calm it.
 
 - `children: ReactNode`
 - `variant?: TextVariant`
 - `tone?: TextTone`
+- `weight?: 'regular' | 'strong'`
 - `align?: 'left' | 'center' | 'right'`
 - `heading?: boolean`
 - `tabular?: boolean`

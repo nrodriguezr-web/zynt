@@ -11,15 +11,16 @@ export interface IconProps {
   size?: number;
   tone?: TextTone;
   filled?: boolean;
+  stroke?: number;
 }
 
-/** A LAB glyph. It is decoration: the words beside it carry the meaning. */
-export function Icon({ name, size = 24, tone = 'ink', filled }: IconProps) {
+/** A LAB glyph. It is decoration: the words beside it carry the meaning. Below 24 a thicker stroke keeps the line visible. */
+export function Icon({ name, size = 24, tone = 'ink', filled, stroke = 1.75 }: IconProps) {
   const { colors } = useTheme();
   const color = colors[tone];
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" accessible={false}>
-      <Path d={glyphs[name]} stroke={color} strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" fill={filled ? color : 'none'} />
+      <Path d={glyphs[name]} stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" fill={filled ? color : 'none'} />
     </Svg>
   );
 }
