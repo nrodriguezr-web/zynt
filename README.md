@@ -27,7 +27,7 @@ git init -b main && git add -A && git commit -m "V0: rails"
 |---|---|
 | `pnpm verify` | Says whether the work is done. Same checks for you, Claude and GitHub |
 | `pnpm new-product mentu "Mentu"` | A product with a spec, a theme and a first screen |
-| `pnpm new-feature plata budgets` | A screen with its data path and its tests |
+| `pnpm new-feature plata budgets` | A screen with its spec, its data path and its tests |
 | `pnpm add-component Chip "A small choice."` | A new part in the kit, with its test |
 | `pnpm catalog` | Rewrites the kit's menu after you change a component |
 | `pnpm tokens` | Rebuilds the theme after you replace `packages/tokens/tokens.json` |
@@ -46,7 +46,7 @@ git init -b main && git add -A && git commit -m "V0: rails"
 
 ## What verify blocks
 
-Raw React Native UI, styles and colors outside the kit, UI libraries nobody approved, imports that point up or sideways, screens that skip the data path, missing or empty tests, switched-off checks, files over 200 lines, features over 30,000 tokens, unused files, the same component written twice, and building past an unfinished spec.
+Raw React Native UI, styles and colors outside the kit, UI libraries nobody approved, imports that point up or sideways, screens that skip the data path, missing or empty tests, switched-off checks, files over 200 lines, features over 30,000 tokens, unused files, the same component written twice, building past an unfinished spec, features without a spec, and rules without a test.
 
 The limits and the approved packages are in `zynt.config.json`. An exception there needs a reason, and `pnpm report` counts it.
 

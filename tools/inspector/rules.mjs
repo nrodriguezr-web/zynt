@@ -203,6 +203,30 @@ function checkProducts(ctx) {
     for (const f of listed ?? []) if (!features.has(f)) ctx.report('product-shape', configFile, `Feature "${f}" is listed but does not exist.`);
     if (!ctx.files.has(specFile)) ctx.report('spec-first', specFile, 'Every product starts with a spec.');
     else if (features.size > 1 && /TODO/.test(ctx.files.get(specFile))) ctx.report('spec-first', specFile, 'Finish the spec before building past the first feature.');
+    checkFeatureSpecs(ctx, product, features);
+  }
+}
+
+/** A feature's SPEC.md says how it works today. Each rule (R1, R2...) has a test named after it. */
+function checkFeatureSpecs(ctx, product, features) {
+  for (const feature of features.keys()) {
+    const dir = `products/${product}/features/${feature}/`;
+    const file = `${dir}SPEC.md`;
+    const text = ctx.files.get(file);
+    if (!text) {
+      ctx.report('spec-first', file, 'Every feature has a spec.');
+      continue;
+    }
+    if (features.size > 1 && /TODO/.test(text)) ctx.report('spec-first', file, 'Finish the spec of this feature. It still says TODO.');
+    const rules = [...text.matchAll(/^- (R\d+):/gm)].map((m) => m[1]);
+    const tests = [...ctx.files].filter(([f]) => f.startsWith(dir) && isTest(f)).map(([, t]) => t).join('\n');
+    const tested = new Set([...tests.matchAll(/['"`](R\d+):/g)].map((m) => m[1]));
+    if (!rules.length) ctx.report('spec-tests', file, 'It has no rules. Write them as "- R1: When..., ...".');
+    rules.forEach((r, i) => {
+      if (rules.indexOf(r) !== i) ctx.report('spec-tests', file, `${r} is there twice. Keep only how it works today.`);
+      else if (!tested.has(r)) ctx.report('spec-tests', file, `${r} has no test. Name one '${r}: ...'.`);
+    });
+    for (const r of tested) if (!rules.includes(r)) ctx.report('spec-tests', file, `A test names ${r}, but the spec does not have it.`);
   }
 }
 
