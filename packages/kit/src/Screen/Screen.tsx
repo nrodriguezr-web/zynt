@@ -20,6 +20,7 @@ export interface ScreenProps {
   header?: ReactNode;
   footer?: ReactNode;
   glow?: boolean;
+  soft?: boolean;
   tabBar?: boolean;
   ref?: Ref<ScreenHandle>;
 }
@@ -27,8 +28,8 @@ export interface ScreenProps {
 const MarkContext = createContext<(name: string, y: number) => void>(() => undefined);
 const GLOW_GONE = 200;
 
-/** The frame of every screen: safe areas, gutters, scroll. header stays on top, footer stays at the bottom. glow colors the top; tabBar leaves room for a floating TabBar. ref gives scrollToTop() and scrollToMark(name), for a ScreenMark. */
-export function Screen({ children, header, footer, glow, tabBar, ref }: ScreenProps) {
+/** The frame of every screen: safe areas, gutters, scroll. header stays on top, footer stays at the bottom. soft makes the page light grey, and the glow fades to it; tabBar leaves room for a floating TabBar. ref gives scrollToTop() and scrollToMark(name), for a ScreenMark. */
+export function Screen({ children, header, footer, glow, soft, tabBar, ref }: ScreenProps) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
@@ -49,8 +50,8 @@ export function Screen({ children, header, footer, glow, tabBar, ref }: ScreenPr
   // The glow leaves with the content, so the header ends up over a plain page.
   const leave = y.interpolate({ inputRange: [0, GLOW_GONE], outputRange: [0, -GLOW_GONE], extrapolate: 'clamp' });
   return (
-    <View style={[styles.page, { backgroundColor: colors.page, paddingTop: insets.top }]}>
-      {glow ? <Animated.View style={[styles.glow, { transform: [{ translateY: leave }] }]}><GlowBackground /></Animated.View> : null}
+    <View testID="screen" style={[styles.page, { backgroundColor: soft ? colors.surfaceSoft : colors.page, paddingTop: insets.top }]}>
+      {glow ? <Animated.View style={[styles.glow, { transform: [{ translateY: leave }] }]}><GlowBackground soft={soft} /></Animated.View> : null}
       {header ? <View style={styles.column}>{header}</View> : null}
       <Animated.ScrollView
         ref={scroll}

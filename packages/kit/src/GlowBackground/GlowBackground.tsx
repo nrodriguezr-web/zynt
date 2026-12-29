@@ -15,11 +15,12 @@ const SPOTS = [
 ] as const;
 const FADE = [[0, 1], [0.25, 0.9], [0.5, 0.5], [0.75, 0.14], [1, 0]] as const;
 
-/** The soft color behind the top of a screen: solid for 70px, gone by 200. Screen draws it with glow; use that. */
-export function GlowBackground() {
+/** The soft color behind the top of a screen: solid for 70px, gone by 200. Screen draws it with glow; use that. soft fades it to the light grey page. */
+export function GlowBackground({ soft }: { soft?: boolean }) {
   const { colors, scheme } = useTheme();
   const id = useId().replace(/\W/g, '');
   const dark = scheme === 'dark';
+  const floor = soft ? colors.surfaceSoft : colors.page;
   return (
     <View aria-hidden testID="glow" style={styles.band}>
       <Svg width="100%" height={HEIGHT} viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -37,8 +38,8 @@ export function GlowBackground() {
             </RadialGradient>
           ))}
           <LinearGradient id={`${id}fade`} x1="0%" y1="0%" x2="0%" y2="100%">
-            <Stop offset="0.35" stopColor={colors.page} stopOpacity={0} />
-            <Stop offset="1" stopColor={colors.page} />
+            <Stop offset="0.35" stopColor={floor} stopOpacity={0} />
+            <Stop offset="1" stopColor={floor} />
           </LinearGradient>
         </Defs>
         <Rect width="100" height="100" fill={`url(#${id}wash)`} opacity={dark ? 0.13 : 0.52} />
