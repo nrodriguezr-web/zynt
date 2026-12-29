@@ -1,0 +1,382 @@
+{
+ "texts": {
+  "en": {
+   "search": "Find your mentor",
+   "searchLabel": "Search mentors by role, company or skill",
+   "clearSearch": "Clear search",
+   "savedMentors": "Saved mentors",
+   "filters": "Filters",
+   "filtersOn": "All filters, {n} on",
+   "filtersNone": "All filters",
+   "filtersAndIndustries": "Filters and industries",
+   "close": "Close",
+   "clearAll": "Clear all",
+   "removeFilter": "Remove {filter}",
+   "showOne": "Show 1 mentor",
+   "showMany": "Show {n} mentors",
+   "areaHelp": "Help with",
+   "areaLevel": "Seniority",
+   "areaPrice": "Price",
+   "areaAvailability": "Availability",
+   "areaLanguage": "Language",
+   "freeTomorrow": "Free tomorrow",
+   "speaksEnglish": "Speaks English",
+   "highlights": "Highlights",
+   "titleForYou": "Mentors for you",
+   "titleIndustry": "{industry} mentors",
+   "titleSearch": "Mentors for “{query}”",
+   "countOne": "1 mentor",
+   "countMany": "{n} mentors",
+   "cardLabel": "{name}, {role} at {company}, {city}, {price} for {minutes} minutes",
+   "showMore": "Show more ({n} left)",
+   "emptyTitle": "No mentors match that",
+   "emptyText": "Try another word, another industry or fewer filters. Or ask Guidance.",
+   "clearSearchAndFilters": "Clear search and filters",
+   "footnote": "Companies are real. Mentors, prices and times are sample data.",
+   "years": "{n} yrs",
+   "minutes": "{n} min",
+   "tabHome": "Home",
+   "tabSessions": "Sessions",
+   "tabYou": "You",
+   "guidance": "Guidance",
+   "askGuidance": "Ask Guidance",
+   "saved": "Saved",
+   "mentor": "Mentor",
+   "back": "Back"
+  },
+  "es": {
+   "search": "Encuentra tu mentor",
+   "searchLabel": "Busca mentores por cargo, empresa o habilidad",
+   "clearSearch": "Borrar búsqueda",
+   "savedMentors": "Mentores guardados",
+   "filters": "Filtros",
+   "filtersOn": "Todos los filtros, {n} activos",
+   "filtersNone": "Todos los filtros",
+   "filtersAndIndustries": "Filtros e industrias",
+   "close": "Cerrar",
+   "clearAll": "Borrar todo",
+   "removeFilter": "Quitar {filter}",
+   "showOne": "Ver 1 mentor",
+   "showMany": "Ver {n} mentores",
+   "areaHelp": "Ayuda con",
+   "areaLevel": "Nivel",
+   "areaPrice": "Precio",
+   "areaAvailability": "Disponibilidad",
+   "areaLanguage": "Idioma",
+   "freeTomorrow": "Libre mañana",
+   "speaksEnglish": "Habla inglés",
+   "highlights": "Destacados",
+   "titleForYou": "Mentores para ti",
+   "titleIndustry": "Mentores de {industry}",
+   "titleSearch": "Mentores para “{query}”",
+   "countOne": "1 mentor",
+   "countMany": "{n} mentores",
+   "cardLabel": "{name}, {role} en {company}, {city}, {price} por {minutes} minutos",
+   "showMore": "Ver más (quedan {n})",
+   "emptyTitle": "Ningún mentor coincide",
+   "emptyText": "Prueba otra palabra, otra industria o menos filtros. O pregúntale a Guía.",
+   "clearSearchAndFilters": "Borrar búsqueda y filtros",
+   "footnote": "Las empresas son reales. Mentores, precios y horarios son datos de ejemplo.",
+   "years": "{n} años",
+   "minutes": "{n} min",
+   "tabHome": "Inicio",
+   "tabSessions": "Sesiones",
+   "tabYou": "Tú",
+   "guidance": "Guía",
+   "askGuidance": "Preguntarle a Guía",
+   "saved": "Guardados",
+   "mentor": "Mentor",
+   "back": "Volver"
+  }
+ },
+ "industries": [
+  {
+   "id": "foryou",
+   "icon": "compass",
+   "en": "For you",
+   "es": "Para ti"
+  },
+  {
+   "id": "consulting",
+   "icon": "briefcase",
+   "en": "Consulting",
+   "es": "Consultoría"
+  },
+  {
+   "id": "tech",
+   "icon": "code",
+   "en": "Tech",
+   "es": "Tecnología"
+  },
+  {
+   "id": "cpg",
+   "icon": "cart",
+   "en": "CPG",
+   "es": "Consumo masivo"
+  },
+  {
+   "id": "beauty",
+   "icon": "palette",
+   "en": "Beauty",
+   "es": "Belleza"
+  },
+  {
+   "id": "corporate",
+   "icon": "city",
+   "en": "Corporate",
+   "es": "Corporativo"
+  },
+  {
+   "id": "banking",
+   "icon": "chart",
+   "en": "Banking",
+   "es": "Banca"
+  }
+ ],
+ "levels": [
+  "Early career",
+  "Senior",
+  "Manager",
+  "Director"
+ ],
+ "topics": [
+  "Salary negotiation",
+  "Career plan",
+  "CV review",
+  "Hiring process",
+  "Choose an industry",
+  "Interview prep",
+  "Career switch",
+  "Understand the job",
+  "LinkedIn profile",
+  "Case interviews",
+  "Brand marketing",
+  "Product sense",
+  "Trainee programs",
+  "Remote jobs abroad",
+  "Technical interviews",
+  "Financial modeling",
+  "Portfolio review",
+  "Corporate strategy",
+  "First job",
+  "Product launches",
+  "Consulting exits",
+  "MBA applications"
+ ],
+ "prices": [
+  {
+   "max": null,
+   "en": "Any",
+   "es": "Cualquiera"
+  },
+  {
+   "max": 60000,
+   "en": "Up to $60k",
+   "es": "Hasta $60k"
+  },
+  {
+   "max": 100000,
+   "en": "Up to $100k",
+   "es": "Hasta $100k"
+  },
+  {
+   "max": 150000,
+   "en": "Up to $150k",
+   "es": "Hasta $150k"
+  }
+ ],
+ "labels": {
+  "Salary negotiation": {
+   "en": "Salary negotiation",
+   "es": "Negociar salario"
+  },
+  "Career plan": {
+   "en": "Career plan",
+   "es": "Plan de carrera"
+  },
+  "CV review": {
+   "en": "CV review",
+   "es": "Revisión de CV"
+  },
+  "Hiring process": {
+   "en": "Hiring process",
+   "es": "Proceso de selección"
+  },
+  "Choose an industry": {
+   "en": "Choose an industry",
+   "es": "Elegir industria"
+  },
+  "Interview prep": {
+   "en": "Interview prep",
+   "es": "Preparar entrevistas"
+  },
+  "Career switch": {
+   "en": "Career switch",
+   "es": "Cambio de carrera"
+  },
+  "Understand the job": {
+   "en": "Understand the job",
+   "es": "Entender el cargo"
+  },
+  "LinkedIn profile": {
+   "en": "LinkedIn profile",
+   "es": "Perfil de LinkedIn"
+  },
+  "Case interviews": {
+   "en": "Case interviews",
+   "es": "Entrevistas de caso"
+  },
+  "Brand marketing": {
+   "en": "Brand marketing",
+   "es": "Marketing de marca"
+  },
+  "Product sense": {
+   "en": "Product sense",
+   "es": "Criterio de producto"
+  },
+  "Trainee programs": {
+   "en": "Trainee programs",
+   "es": "Programas trainee"
+  },
+  "Remote jobs abroad": {
+   "en": "Remote jobs abroad",
+   "es": "Trabajo remoto afuera"
+  },
+  "Technical interviews": {
+   "en": "Technical interviews",
+   "es": "Entrevistas técnicas"
+  },
+  "Financial modeling": {
+   "en": "Financial modeling",
+   "es": "Modelación financiera"
+  },
+  "Portfolio review": {
+   "en": "Portfolio review",
+   "es": "Revisión de portafolio"
+  },
+  "Corporate strategy": {
+   "en": "Corporate strategy",
+   "es": "Estrategia corporativa"
+  },
+  "First job": {
+   "en": "First job",
+   "es": "Primer empleo"
+  },
+  "Product launches": {
+   "en": "Product launches",
+   "es": "Lanzamientos"
+  },
+  "Consulting exits": {
+   "en": "Consulting exits",
+   "es": "Salir de consultoría"
+  },
+  "MBA applications": {
+   "en": "MBA applications",
+   "es": "Aplicar a un MBA"
+  },
+  "Early career": {
+   "en": "Early career",
+   "es": "Inicio de carrera"
+  },
+  "Senior": {
+   "en": "Senior",
+   "es": "Senior"
+  },
+  "Manager": {
+   "en": "Manager",
+   "es": "Gerencia"
+  },
+  "Director": {
+   "en": "Director",
+   "es": "Dirección"
+  }
+ },
+ "banners": [
+  {
+   "tone": "app",
+   "icon": "users",
+   "action": "scrollToList",
+   "title": {
+    "en": "Talk to someone who’s there",
+    "es": "Habla con quien ya está ahí"
+   },
+   "text": {
+    "en": "Book a 1:1 video call with people already in the job you want",
+    "es": "Videollamada 1:1 con quien ya tiene el trabajo que quieres"
+   }
+  },
+  {
+   "tone": "purple",
+   "icon": "sparkle",
+   "action": "openGuidance",
+   "title": {
+    "en": "Not sure where to start?",
+    "es": "¿No sabes por dónde empezar?"
+   },
+   "text": {
+    "en": "Tell Guidance where you are and get pointed to the right person",
+    "es": "Cuéntale a Guía dónde estás y te mostramos con quién hablar"
+   }
+  },
+  {
+   "tone": "blue",
+   "icon": "briefcase",
+   "action": {
+    "help": "Case interviews"
+   },
+   "title": {
+    "en": "Ace your case interview",
+    "es": "Gana tu entrevista de caso"
+   },
+   "text": {
+    "en": "Practise a live case with consultants from McKinsey, BCG and Bain",
+    "es": "Practica un caso en vivo con consultores de McKinsey, BCG y Bain"
+   }
+  },
+  {
+   "tone": "green",
+   "icon": "cap",
+   "action": {
+    "level": "Early career"
+   },
+   "title": {
+    "en": "Land your first job",
+    "es": "Consigue tu primer empleo"
+   },
+   "text": {
+    "en": "Talk to people hired in the last few years",
+    "es": "Habla con gente que entró hace pocos años"
+   }
+  },
+  {
+   "tone": "orange",
+   "icon": "compass",
+   "action": {
+    "help": "Career switch"
+   },
+   "title": {
+    "en": "Thinking of switching?",
+    "es": "¿Pensando en cambiar?"
+   },
+   "text": {
+    "en": "Learn from people who already made the jump",
+    "es": "Aprende de quienes ya dieron el salto"
+   }
+  },
+  {
+   "tone": "aqua",
+   "icon": "chart",
+   "action": {
+    "help": "Salary negotiation"
+   },
+   "title": {
+    "en": "Negotiate your offer",
+    "es": "Negocia tu oferta"
+   },
+   "text": {
+    "en": "Know your number before the call and how to counter",
+    "es": "Conoce tu número antes de la llamada y cómo contraofertar"
+   }
+  }
+ ]
+}

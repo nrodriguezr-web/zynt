@@ -113,7 +113,7 @@ Filters for a long list: areas on the left with how many are on, their options w
 
 ## GlowBackground
 
-The soft color behind the top of a screen: solid for 70px, gone by 200. Screen draws it with glow; use that.
+The soft color behind the top of a screen: solid for 70px, gone by 200. Screen draws it with glow; use that. soft fades it to the light grey page.
 
 
 
@@ -209,12 +209,13 @@ Puts things side by side. between pushes them to the edges; equal gives each the
 
 ## Screen
 
-The frame of every screen: safe areas, gutters, scroll. header stays on top, footer stays at the bottom. glow colors the top; tabBar leaves room for a floating TabBar. ref gives scrollToTop() and scrollToMark(name), for a ScreenMark.
+The frame of every screen: safe areas, gutters, scroll. header stays on top, footer stays at the bottom. soft makes the page light grey, and the glow fades to it; tabBar leaves room for a floating TabBar. ref gives scrollToTop() and scrollToMark(name), for a ScreenMark.
 
 - `children: ReactNode`
 - `header?: ReactNode`
 - `footer?: ReactNode`
 - `glow?: boolean`
+- `soft?: boolean`
 - `tabBar?: boolean`
 - `ref?: Ref<ScreenHandle>`
 

@@ -3,6 +3,8 @@ import { ScrollView, StyleSheet } from 'react-native';
 
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
+import { themes } from '@lab/tokens';
+
 import { Text } from '../Text/Text';
 import { Screen, ScreenMark, type ScreenHandle } from './Screen';
 
@@ -40,4 +42,13 @@ it('scrolls to the top and to a marked section', async () => {
   ref.current?.scrollToMark('list');
   ref.current?.scrollToTop();
   expect(scrollTo.mock.calls).toEqual([[{ y: 400, animated: true }], [{ y: 0, animated: true }]]);
+});
+
+it('paints the page light grey only when asked', async () => {
+  const page = () => StyleSheet.flatten(screen.getByTestId('screen').props.style).backgroundColor;
+  await render(<Screen><Text>Contenido</Text></Screen>);
+  const white = page();
+  await screen.rerender(<Screen soft><Text>Contenido</Text></Screen>);
+  expect(page()).toBe(themes.lab.light.surfaceSoft);
+  expect(white).toBe(themes.lab.light.page);
 });
