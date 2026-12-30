@@ -49,7 +49,7 @@ export function HomeScreen() {
       ) : (
         <Stack>
           {view.cards.map((c) => (
-            <PersonCard key={c.id} name={c.name} role={c.role} org={c.org} meta={c.meta} price={c.price} priceNote={c.priceNote} label={c.label} tone={c.tone} tags={c.tags} onPress={() => home.openMentor(c.id)} />
+            <PersonCard key={c.id} flight={c.id} name={c.name} role={c.role} org={c.org} meta={c.meta} price={c.price} priceNote={c.priceNote} label={c.label} tone={c.tone} tags={c.tags} onPress={() => home.openMentor(c.id)} />
           ))}
           {view.more ? <Button variant="outline" fullWidth onPress={home.more}>{view.more}</Button> : null}
         </Stack>

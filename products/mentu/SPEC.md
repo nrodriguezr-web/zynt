@@ -10,15 +10,15 @@ For final-year students and people early in their career, Mentu is the way to ta
 ## The three screens
 
 1. Home: find the right mentor
-2. Mentor profile: decide if this is the right person (blank for now)
-3. Book: pick a length, a day and a time (later)
+2. Mentor profile: decide if this is the right person
+3. Book: pick a length, a day and a time (blank for now)
 
 ## Out of scope
 
-- What goes inside Mentor, Sessions, You, Saved and Guidance: they open blank
+- What goes inside Book, Sessions, You, Saved and Guidance: they open blank
 - Booking and payments
 - The Feed
-- Real mentors: Home runs on 180 sample ones
+- Real mentors: Home and the profile run on 180 sample ones, with sample ratings, reviews and times
 - Links that take people out of the app, ever
 
 ## It works when

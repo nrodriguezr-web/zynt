@@ -5,7 +5,7 @@ import { AppHeader, Screen } from '@lab/kit';
 import { phoneLanguage, WORDS } from '../../shared/text';
 
 export interface BlankScreenProps {
-  title: 'tabSessions' | 'tabYou' | 'saved' | 'guidance' | 'mentor';
+  title: 'tabSessions' | 'tabYou' | 'saved' | 'guidance' | 'book';
   /** It sits above the bar, so it needs no back arrow. */
   bar?: boolean;
 }

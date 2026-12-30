@@ -1,5 +1,3 @@
-import { BlankScreen } from '../../features/nav';
+import { MentorScreen } from '../../features/mentor';
 
-export default function Mentor() {
-  return <BlankScreen title="mentor" />;
-}
+export default MentorScreen;
