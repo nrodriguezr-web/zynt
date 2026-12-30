@@ -26,6 +26,16 @@ The top of a screen. brand shows the arch and the app name on the first screen; 
 - `backLabel?: string`
 - `actions?: ReactNode`
 
+## AuthLayout
+
+The frame of a login: stage is the visual on top, with brand and headline over it, and children go in the panel below, straight inside. The keyboard lifts the panel and the visual gives up its space, so the form is never covered. small calms the headline, for the steps after the first. It also colors the phone's status bar, so it reads over the visual.
+
+- `children: ReactNode`
+- `stage: ReactNode`
+- `brand: string`
+- `headline?: string`
+- `small?: boolean`
+
 ## Banner
 
 A tinted card that invites somewhere. The whole card is the button. Several go in an HScroll.
@@ -50,7 +60,7 @@ A panel that rises over the screen for one short task. actions stay pinned at th
 
 ## Button
 
-Something to do. One primary per screen. Verb first, one or two words. label is for screen readers when the words are not enough.
+Something to do. One primary per screen. Verb first, one or two words. loading shows that it is working and ignores more taps. label is for screen readers when the words are not enough.
 
 - `children: string`
 - `onPress: () => void`
@@ -59,6 +69,7 @@ Something to do. One primary per screen. Verb first, one or two words. label is 
 - `icon?: IconName`
 - `fullWidth?: boolean`
 - `disabled?: boolean`
+- `loading?: boolean`
 - `label?: string`
 
 ## CategoryStrip
@@ -81,6 +92,22 @@ A choice and its words; the whole line is the button. kind one is round, for pic
 - `kind?: 'many' | 'one'`
 - `count?: number`
 - `disabled?: boolean`
+
+## CodeInput
+
+The field for a one-time code: six boxes that are one real field, so the phone can suggest the code and people can paste it. It keeps only digits; when value has six, check it. Typing or pasting over a full code starts a new one. error says what to do next.
+
+- `label: string`
+- `value: string`
+- `onChange: (value: string) => void`
+- `error?: string`
+- `focusOnOpen?: boolean`
+
+## DriftWall
+
+A wall of cards that drifts slowly, for AuthLayout's stage. A card with mark shows it large over its text, in its tone; a card without mark is text on the app color. It is decoration: screen readers skip it, and it stays still when the phone asks for less motion.
+
+- `cards: DriftCard[]`
 
 ## EmptyState
 
@@ -118,6 +145,15 @@ The soft color behind the top of a screen: solid for 70px, gone by 200. Screen d
 
 
 
+## GoogleButton
+
+The button to go on with Google, with Google's own logo. loading works as in Button.
+
+- `children: string`
+- `onPress: () => void`
+- `loading?: boolean`
+- `disabled?: boolean`
+
 ## HScroll
 
 Cards in a sideways row that stops card by card, with dots under it and the next card peeking in. It reaches both edges of the phone. Goes straight inside Screen.
@@ -154,7 +190,7 @@ A small fact with its icon, under what it explains. tone colors only the icon.
 
 ## Input
 
-One field with its label. kind amount is large with a number keyboard. error replaces hint and says what to do next.
+One field with its label. kind amount is large with a number keyboard. error replaces hint and says what to do next. kind email lets the phone fill it in. focusOnOpen opens the keyboard with the screen; onSubmit runs from the keyboard's own button, and the keyboard stays open.
 
 - `label: string`
 - `value: string`
@@ -164,6 +200,8 @@ One field with its label. kind amount is large with a number keyboard. error rep
 - `error?: string`
 - `suffix?: string`
 - `kind?: 'text' | 'amount' | 'email' | 'password'`
+- `focusOnOpen?: boolean`
+- `onSubmit?: () => void`
 
 ## List
 

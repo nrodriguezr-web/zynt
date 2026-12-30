@@ -10,8 +10,8 @@ Delete this file when the last phase ends.
 
 | Phase | State |
 |---|---|
-| 1. Kit pieces | Next |
-| 2. Shared login, tried in Mentu | Waiting |
+| 1. Kit pieces | Built. Done when the owner has seen the pictures |
+| 2. Shared login, tried in Mentu | Next |
 | 3. Real email codes | Waiting |
 | 4. Google | Waiting |
 | 5. Face or fingerprint | Waiting |
@@ -32,7 +32,7 @@ Delete this file when the last phase ends.
 - `Input`: focus on open, submit from the keyboard, autofill for email. `Button`: `loading`. `Icon`: `mail`, `faceScan`.
 - `AuthLayout` lifts the form by the keyboard's real height. The sizes are in the handoff, under "Heights that matter".
 - No new packages.
-- Needs from the owner: Google's own logo file. Never redraw it.
+- Google's own logo file comes from its server, `fonts.gstatic.com`, untouched. Never redraw it.
 - Done when `pnpm verify` passes and the owner has seen pictures of each piece, light and dark.
 
 ## Phase 2: shared login, tried in Mentu

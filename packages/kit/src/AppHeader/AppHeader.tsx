@@ -1,10 +1,10 @@
 import { useContext, type ReactNode } from 'react';
 import { Animated, Pressable, StyleSheet, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
 
 import { radius, space } from '@lab/tokens';
 
 import { Icon } from '../Icon/Icon';
+import { Arch } from '../internal/Arch';
 import { ScrollContext } from '../internal/scroll';
 import { useTheme } from '../internal/theme';
 import { Text } from '../Text/Text';
@@ -19,7 +19,6 @@ export interface AppHeaderProps {
 }
 
 const LATE = 112;
-const ARCH = 'M4 32V16a13 13 0 0 1 26 0v16h-7V17a6 6 0 0 0-12 0v15z';
 
 /** The top of a screen. brand shows the arch and the app name on the first screen; title and onBack are for the rest. titleOnScroll keeps the title out of sight until what it repeats has scrolled away. */
 export function AppHeader({ brand, title, titleOnScroll, onBack, backLabel = 'Back', actions }: AppHeaderProps) {
@@ -33,11 +32,7 @@ export function AppHeader({ brand, title, titleOnScroll, onBack, backLabel = 'Ba
           <Icon name="chevronLeft" size={20} />
         </Pressable>
       ) : null}
-      {brand ? (
-        <Svg width={22} height={22} viewBox="0 0 34 34">
-          <Path d={ARCH} fill={colors.app} />
-        </Svg>
-      ) : null}
+      {brand ? <Arch size={22} /> : null}
       <Animated.View testID="header-title" style={[styles.title, late]}>
         <Text variant={titleOnScroll ? 'titleMd' : 'displaySm'} heading lines={1}>{brand ?? title ?? ''}</Text>
       </Animated.View>

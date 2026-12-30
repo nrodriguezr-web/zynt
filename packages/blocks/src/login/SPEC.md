@@ -4,7 +4,7 @@ Purpose: get into any Zynt app in under a minute, without a password.
 
 Shared by every product. Mentu is the first one to use it. The steps to build it are in `PLAN.md`.
 
-**Nothing here is built yet.** When a phase ends, its rules move to "Works today".
+**No rule works yet.** The kit pieces are ready. When a phase ends, its rules move to "Works today".
 
 ## Works today
 
