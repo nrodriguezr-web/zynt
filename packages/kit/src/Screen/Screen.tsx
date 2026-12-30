@@ -7,6 +7,7 @@ import { space } from '@lab/tokens';
 import { GlowBackground } from '../GlowBackground/GlowBackground';
 import { BAR_ROOM } from '../internal/bar';
 import type { Flight } from '../internal/flight';
+import { COLUMN } from '../internal/layout';
 import { nativeDriver, useReducedMotion } from '../internal/motion';
 import { ScrollContext } from '../internal/scroll';
 import { useTheme } from '../internal/theme';
@@ -92,7 +93,7 @@ export function ScreenMark({ name, children }: ScreenMarkProps) {
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  column: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: space.base },
+  column: { width: '100%', maxWidth: COLUMN, alignSelf: 'center', paddingHorizontal: space.base },
   content: { gap: space.lg, paddingTop: space.sm },
   lead: { zIndex: 1 },
   body: { gap: space.lg },

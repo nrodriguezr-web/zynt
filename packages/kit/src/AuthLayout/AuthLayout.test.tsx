@@ -61,6 +61,12 @@ it('hides the headline and then the brand when the visual is short', async () =>
   expect(screen.queryByText('Mentu')).toBeNull();
 });
 
+it('follows the same rules on a tablet', async () => {
+  await open(415, 768);
+  expect(screen.queryByText('Muro')).toBeNull();
+  expect(panel().paddingTop).toBe(16);
+});
+
 it('puts both halves side by side from 900', async () => {
   await open(PHONE.height, 899);
   expect(styleOf('auth-room').flexDirection).toBeUndefined();

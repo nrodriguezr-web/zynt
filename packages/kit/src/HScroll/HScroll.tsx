@@ -3,6 +3,7 @@ import { Platform, ScrollView, StyleSheet, useWindowDimensions, View, type ViewS
 
 import { radius, space } from '@lab/tokens';
 
+import { COLUMN } from '../internal/layout';
 import { useTheme } from '../internal/theme';
 
 export interface HScrollProps {
@@ -24,7 +25,7 @@ export function HScroll({ children, label }: HScrollProps) {
   const [scrolledTo, setScrolledTo] = useState(0);
   const cards = Children.toArray(children);
   // The margin, the card, the gap, and a peek of the next one.
-  const card = (measured || Math.min(phone, 560)) - space.xl * 2;
+  const card = (measured || Math.min(phone, COLUMN)) - space.xl * 2;
   const at = Math.min(scrolledTo, cards.length - 1);
   return (
     <View style={styles.stack}>

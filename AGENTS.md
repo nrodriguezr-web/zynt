@@ -22,6 +22,7 @@ Zynt is one repo that makes many products from the same parts. LAB is its design
 
 - One feature per session.
 - New things come from a command: `pnpm new-product`, `pnpm new-feature`, `pnpm add-component`.
+- Reuse before you add. Text, spacing, roundings and colors come from tokens; layout limits from `packages/kit/src/internal/layout.ts`. A new token or limit needs the owner's yes.
 - Missing a UI piece? Add it to the kit first, then use it.
 - A feature's `SPEC.md` says how it works today. Behavior changes? Overwrite the rule in the same change, and name its test after it: `R1: ...`.
 - Data path: source, adapter, hook, screen.

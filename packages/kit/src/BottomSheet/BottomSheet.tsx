@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, space } from '@lab/tokens';
 
 import { Icon } from '../Icon/Icon';
+import { COLUMN } from '../internal/layout';
 import { useReducedMotion } from '../internal/motion';
 import { useTheme } from '../internal/theme';
 import { Text } from '../Text/Text';
@@ -55,7 +56,7 @@ export function BottomSheet({ open, title, onClose, children, actions, closeLabe
 const styles = StyleSheet.create({
   fill: { flex: 1, justifyContent: 'flex-end' },
   scrim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
-  card: { width: '100%', maxWidth: 560, maxHeight: '92%', alignSelf: 'center', gap: space.lg, paddingHorizontal: space.base, paddingTop: space.sm, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl },
+  card: { width: '100%', maxWidth: COLUMN, maxHeight: '92%', alignSelf: 'center', gap: space.lg, paddingHorizontal: space.base, paddingTop: space.sm, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl },
   tall: { height: '88%', gap: 0, paddingHorizontal: 0 },
   tallHead: { padding: space.base },
   tallFoot: { paddingHorizontal: space.base, paddingTop: space.base },

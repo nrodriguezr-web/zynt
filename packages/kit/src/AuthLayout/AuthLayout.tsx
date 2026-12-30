@@ -6,6 +6,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { radius, space, type } from '@lab/tokens';
 
 import { Arch } from '../internal/Arch';
+import { COLUMN, FITS_BRAND, FITS_HEADLINE, SHORT, TINY, WIDE } from '../internal/layout';
 import { useTheme } from '../internal/theme';
 import { Text, type TextVariant } from '../Text/Text';
 
@@ -17,16 +18,7 @@ export interface AuthLayoutProps {
   small?: boolean;
 }
 
-// The heights that matter. The panel keeps its full height and the top half gives up space.
-const TIGHT = 540;
-const NO_STAGE = 415;
-const NO_HEADLINE = 260;
-const NO_BRAND = 118;
-// The widths: a tablet, and a screen with room for both halves side by side.
-const MEDIUM = 560;
-const WIDE = 900;
-
-const headlineOf = (phone: boolean, small?: boolean): TextVariant => (phone ? (small ? 'displaySm' : 'displayXl') : small ? 'displayXl' : 'displayFigure');
+const headlineOf = (wide: boolean, small?: boolean): TextVariant => (wide ? (small ? 'displayXl' : 'displayFigure') : small ? 'displaySm' : 'displayXl');
 
 /** The frame of a login: stage is the visual on top, with brand and headline over it, and children go in the panel below, straight inside. The keyboard lifts the panel and the visual gives up its space, so the form is never covered. small calms the headline, for the steps after the first. It also colors the phone's status bar, so it reads over the visual. */
 export function AuthLayout({ children, stage, brand, headline, small }: AuthLayoutProps) {
@@ -39,14 +31,13 @@ export function AuthLayout({ children, stage, brand, headline, small }: AuthLayo
   const fade = useId().replace(/\W/g, '');
 
   const wide = room.width >= WIDE;
-  const phone = room.width < MEDIUM;
   const free = room.height - insets.top;
-  const tight = phone && free <= TIGHT;
-  const staged = !phone || free > NO_STAGE;
+  const tight = !wide && free <= SHORT;
+  const staged = wide || free > TINY;
   const typing = full - room.height > 1;
   const tall = top - insets.top;
-  const edge = phone ? space.lg : space.xl;
-  const words = headlineOf(phone, small);
+  const edge = wide ? space.xl : space.lg;
+  const words = headlineOf(wide, small);
   const y = wide ? space.xxl : tight ? space.base : edge;
   // Dark words on the light half, light words on the dark one: the stage is the opposite of the page.
   const lightBar = staged === (scheme === 'light');
@@ -60,7 +51,7 @@ export function AuthLayout({ children, stage, brand, headline, small }: AuthLayo
           {staged ? (
             <View testID="auth-stage" onLayout={(e) => setTop(e.nativeEvent.layout.height)} style={[styles.stage, { backgroundColor: colors.tide }]}>
               {stage}
-              {headline && tall > NO_HEADLINE ? (
+              {headline && tall > FITS_HEADLINE ? (
                 <>
                   <View aria-hidden style={styles.fade}>
                     <Svg width="100%" height="100%">
@@ -78,7 +69,7 @@ export function AuthLayout({ children, stage, brand, headline, small }: AuthLayo
                   </View>
                 </>
               ) : null}
-              {tall > NO_BRAND ? (
+              {tall > FITS_BRAND ? (
                 <View style={[styles.brand, { top: insets.top + edge, left: edge, backgroundColor: colors.canvas }]}>
                   <Arch size={18} />
                   <Text variant="titleLg">{brand}</Text>
@@ -89,7 +80,7 @@ export function AuthLayout({ children, stage, brand, headline, small }: AuthLayo
           <ScrollView
             testID="auth-panel"
             keyboardShouldPersistTaps="handled"
-            style={[styles.panel, { backgroundColor: colors.page }, wide ? { width: Math.min(room.width * 0.44, MEDIUM) } : [styles.below, { maxHeight: staged ? free : room.height }, staged && styles.over]]}
+            style={[styles.panel, { backgroundColor: colors.page }, wide ? { width: Math.min(room.width * 0.44, COLUMN) } : [styles.below, { maxHeight: staged ? free : room.height }, staged && styles.over]]}
             contentContainerStyle={[
               wide && styles.middle,
               { paddingTop: y + (wide || !staged ? insets.top : 0), paddingBottom: y + (typing ? 0 : insets.bottom), paddingHorizontal: wide ? space.xxl : edge },
@@ -114,5 +105,5 @@ const styles = StyleSheet.create({
   below: { flexShrink: 1 },
   over: { marginTop: -radius.xl, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl },
   middle: { flexGrow: 1, justifyContent: 'center' },
-  form: { width: '100%', maxWidth: 400, alignSelf: 'center' },
+  form: { width: '100%', maxWidth: COLUMN, alignSelf: 'center' },
 });
