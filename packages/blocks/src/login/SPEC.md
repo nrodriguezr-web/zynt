@@ -19,7 +19,6 @@ None yet.
 - R5: When a minute has passed, I can ask for another code.
 - R6: When I use Google, I need no code and no name. Closing Google's window is not an error.
 - R7: When I log in for the first time on a phone that has it, I am offered face or fingerprint once. "Not now" is final.
-- R8: When I come back after logging out with it on, I see my name and enter with my face or fingerprint. If it fails, I can get a code.
 - R9: When a product lets me look around first, login rises as a sheet only when I do something that needs an account. The title says what for. After it, that thing opens. If I close it, I am where I was.
 - R11: When there is no connection, what I typed stays and I can try again.
 - R12: When something is loading, a second tap does nothing.
@@ -31,12 +30,16 @@ None yet.
 ## Coming in phase 3, with real accounts
 
 - R17: When I close the app and open it again, I am still logged in.
-- R18: When I have already seen the welcome, I do not see it again unless I log out.
-- R19: When I log out or delete my account, this phone forgets my session.
+- R18: When I have already seen the welcome, I do not see it again.
+
+## Coming in phase 5
+
+- R8: When I come back after logging out with it on, I see my name and enter with my face or fingerprint. If it fails, I can get a code.
 
 ## Later
 
 - R10: When passwords are on and I forget mine, a code logs me in and a new password is optional. When they are off, no screen mentions them.
+- R19: When I log out or delete my account, this phone forgets my session.
 
 ## What each product decides
 
@@ -53,6 +56,7 @@ R9, R13, R14 and R18 depend on the product, so each product also tests them in i
 
 ## Out
 
+- Log out, for now. Once in, people stay in.
 - Login with Apple, with a phone number or with a password.
 - One account for several products. The same email in two products is two accounts.
 
