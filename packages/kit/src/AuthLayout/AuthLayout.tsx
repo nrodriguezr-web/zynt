@@ -1,14 +1,13 @@
 import { useId, useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, ScrollView, StatusBar, StyleSheet, Text as NativeText, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StatusBar, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { radius, space } from '@lab/tokens';
+import { radius, space, type } from '@lab/tokens';
 
 import { Arch } from '../internal/Arch';
-import { fontFor } from '../internal/fonts';
 import { useTheme } from '../internal/theme';
-import { Text } from '../Text/Text';
+import { Text, type TextVariant } from '../Text/Text';
 
 export interface AuthLayoutProps {
   children: ReactNode;
@@ -27,7 +26,7 @@ const NO_BRAND = 118;
 const MEDIUM = 560;
 const WIDE = 900;
 
-const headlineSize = (width: number, small?: boolean) => (width >= WIDE ? 52 : width >= MEDIUM ? (small ? 36 : 44) : small ? 24 : 32);
+const headlineOf = (phone: boolean, small?: boolean): TextVariant => (phone ? (small ? 'displaySm' : 'displayXl') : small ? 'displayXl' : 'displayFigure');
 
 /** The frame of a login: stage is the visual on top, with brand and headline over it, and children go in the panel below, straight inside. The keyboard lifts the panel and the visual gives up its space, so the form is never covered. small calms the headline, for the steps after the first. It also colors the phone's status bar, so it reads over the visual. */
 export function AuthLayout({ children, stage, brand, headline, small }: AuthLayoutProps) {
@@ -47,7 +46,7 @@ export function AuthLayout({ children, stage, brand, headline, small }: AuthLayo
   const typing = full - room.height > 1;
   const tall = top - insets.top;
   const edge = phone ? space.lg : space.xl;
-  const size = headlineSize(room.width, small);
+  const words = headlineOf(phone, small);
   const y = wide ? space.xxl : tight ? space.base : edge;
   // Dark words on the light half, light words on the dark one: the stage is the opposite of the page.
   const lightBar = staged === (scheme === 'light');
@@ -74,8 +73,8 @@ export function AuthLayout({ children, stage, brand, headline, small }: AuthLayo
                       <Rect width="100%" height="100%" fill={`url(#${fade})`} />
                     </Svg>
                   </View>
-                  <View style={[styles.words, { right: edge, bottom: wide ? edge : radius.xl + space.lg, left: edge }]}>
-                    <NativeText style={{ maxWidth: size * 12, fontFamily: fontFor('600'), fontSize: size, lineHeight: Math.round(size * 1.12), letterSpacing: size * -0.03, color: colors.onTide }}>{headline}</NativeText>
+                  <View style={[styles.words, { maxWidth: type[words].fontSize * 12, right: edge, bottom: wide ? edge : radius.xl + space.lg, left: edge }]}>
+                    <Text variant={words} tone="onTide">{headline}</Text>
                   </View>
                 </>
               ) : null}
