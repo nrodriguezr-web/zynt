@@ -1,0 +1,26 @@
+[
+ {
+  "author": "Laura",
+  "about": { "en": "final-year student", "es": "estudiante de último semestre" },
+  "text": {
+   "en": "{first} was honest about what the job is really like. I left with a clear plan for the next three months.",
+   "es": "{first} me habló con total honestidad de cómo es el trabajo en realidad. Salí con un plan claro para los próximos tres meses."
+  }
+ },
+ {
+  "author": "Andrés",
+  "about": { "en": "switching careers", "es": "cambiando de carrera" },
+  "text": {
+   "en": "Super practical. {first} went through my CV live and told me what {org} looks for.",
+   "es": "Súper práctico. {first} revisó mi CV en vivo y me dijo qué busca {org}."
+  }
+ },
+ {
+  "author": "Camila",
+  "about": { "en": "analyst", "es": "analista" },
+  "text": {
+   "en": "Worth it. We practiced two interview questions and I felt ready for the real thing.",
+   "es": "Valió la pena. Practicamos dos preguntas de entrevista y llegué lista a la de verdad."
+  }
+ }
+]

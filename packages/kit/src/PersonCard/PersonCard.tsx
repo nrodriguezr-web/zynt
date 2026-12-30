@@ -1,8 +1,11 @@
-import { Image, StyleSheet, View } from 'react-native';
+import { useRef } from 'react';
+import { Image, StyleSheet, View, type ViewInstance } from 'react-native';
 
 import { radius, space } from '@lab/tokens';
 
 import { AppCard } from '../AppCard/AppCard';
+import { Icon } from '../Icon/Icon';
+import { takeOff } from '../internal/flight';
 import { useTheme } from '../internal/theme';
 import { softOf, textToneOf, type Category } from '../internal/tones';
 import { Row } from '../Row/Row';
@@ -20,13 +23,17 @@ export interface PersonCardProps {
   role: string;
   org: string;
   meta: string;
-  price: string;
-  priceNote: string;
-  label: string;
-  onPress: () => void;
+  price?: string;
+  priceNote?: string;
+  label?: string;
+  onPress?: () => void;
   tone?: Category;
   photo?: string;
   tags?: PersonTag[];
+  rating?: string;
+  ratingNote?: string;
+  verified?: string;
+  flight?: string;
 }
 
 /** First and last name: "Ana María Ruiz" is AR. */
@@ -36,39 +43,61 @@ const initialsOf = (name: string) => {
   return ends.map((word = '') => word.charAt(0)).join('').toUpperCase();
 };
 
-/** A person in a list. Without a photo it shows their initials. meta is place and years; send one or two tags; matched marks the ones that fit a filter. label reads the whole card to screen readers. */
-export function PersonCard({ name, role, org, meta, price, priceNote, label, onPress, tone = 'green', photo, tags = [] }: PersonCardProps) {
+/** A person in a list. Without a photo it shows their initials. meta is place and years; send one or two tags; matched marks the ones that fit a filter. label reads the whole card to screen readers. On the person's own screen leave out onPress and the price, and send rating, ratingNote and verified. flight is the key that lets the card fly to the next Screen. */
+export function PersonCard({ name, role, org, meta, price, priceNote, label, onPress, tone = 'green', photo, tags = [], rating, ratingNote, verified, flight }: PersonCardProps) {
   const { colors } = useTheme();
+  const place = useRef<ViewInstance>(null);
+  const press = onPress && (() => {
+    if (flight) takeOff(flight, place.current);
+    onPress();
+  });
   return (
-    <AppCard outline label={label} onPress={onPress}>
-      <View style={styles.row}>
-        <View style={[styles.thumb, { backgroundColor: softOf(colors, tone) }]}>
-          <Text variant="displayLg" weight="strong" tone={textToneOf(tone)}>{initialsOf(name)}</Text>
-          {photo ? <Image source={{ uri: photo }} accessible={false} testID="person-photo" style={styles.photo} /> : null}
-        </View>
-        <View style={styles.words}>
-          <Stack gap="sm">
-            <Stack gap="xs">
-              <Text variant="titleMd">{name}</Text>
-              <Text variant="bodySm" tone="body">{role}</Text>
-              <Text variant="bodySm" weight="strong">{org}</Text>
-              <Text variant="bodySm" tone="muted">{meta}</Text>
-              <Text variant="bodySm" tone="muted">
-                <Text variant="bodySm" weight="strong" tabular>{price}</Text>
-                {` · ${priceNote}`}
-              </Text>
+    <View ref={place} collapsable={false}>
+      <AppCard outline label={label} onPress={press}>
+        <View style={styles.row}>
+          <View style={[styles.thumb, { backgroundColor: softOf(colors, tone) }]}>
+            <Text variant="displayLg" weight="strong" tone={textToneOf(tone)}>{initialsOf(name)}</Text>
+            {photo ? <Image source={{ uri: photo }} accessible={false} testID="person-photo" style={styles.photo} /> : null}
+          </View>
+          <View style={styles.words}>
+            <Stack gap="sm">
+              <Stack gap="xs">
+                <Text variant="titleMd">{name}</Text>
+                <Text variant="bodySm" tone="body">{role}</Text>
+                <Text variant="bodySm" weight="strong">{org}</Text>
+                <Text variant="bodySm" tone="muted">{meta}</Text>
+                {price ? (
+                  <Text variant="bodySm" tone="muted">
+                    <Text variant="bodySm" weight="strong" tabular>{price}</Text>
+                    {priceNote ? ` · ${priceNote}` : ''}
+                  </Text>
+                ) : null}
+              </Stack>
+              {rating ? (
+                <Row gap="xs" wrap>
+                  <Icon name="star" size={16} filled />
+                  <Text variant="bodySm" weight="strong" tabular>{rating}</Text>
+                  {ratingNote ? <Text variant="bodySm" tone="muted">{`· ${ratingNote}`}</Text> : null}
+                </Row>
+              ) : null}
+              {verified ? (
+                <Row gap="xs">
+                  <Icon name="shield" size={16} tone="good" />
+                  <Text variant="bodySm">{verified}</Text>
+                </Row>
+              ) : null}
+              {tags.length ? (
+                <Row gap="xs" wrap>
+                  {tags.map((tag) => (
+                    <Tag key={tag.label} variant={tag.matched ? 'outline' : 'neutral'}>{tag.label}</Tag>
+                  ))}
+                </Row>
+              ) : null}
             </Stack>
-            {tags.length ? (
-              <Row gap="xs" wrap>
-                {tags.map((tag) => (
-                  <Tag key={tag.label} variant={tag.matched ? 'outline' : 'neutral'}>{tag.label}</Tag>
-                ))}
-              </Row>
-            ) : null}
-          </Stack>
+          </View>
         </View>
-      </View>
-    </AppCard>
+      </AppCard>
+    </View>
   );
 }
 

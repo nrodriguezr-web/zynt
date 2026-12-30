@@ -17,10 +17,11 @@ A floating surface for one idea. With onPress the whole card is a button; give i
 
 ## AppHeader
 
-The top of a screen. brand shows the arch and the app name on the first screen; title and onBack are for the rest.
+The top of a screen. brand shows the arch and the app name on the first screen; title and onBack are for the rest. titleOnScroll keeps the title out of sight until what it repeats has scrolled away.
 
 - `brand?: string`
 - `title?: string`
+- `titleOnScroll?: boolean`
 - `onBack?: () => void`
 - `backLabel?: string`
 - `actions?: ReactNode`
@@ -143,6 +144,14 @@ A round button with only an icon. label is what it does, for screen readers. out
 - `onPress: () => void`
 - `variant?: 'outline' | 'circle'`
 
+## IconLine
+
+A small fact with its icon, under what it explains. tone colors only the icon.
+
+- `icon: IconName`
+- `children: string`
+- `tone?: 'muted' | 'good'`
+
 ## Input
 
 One field with its label. kind amount is large with a number keyboard. error replaces hint and says what to do next.
@@ -174,6 +183,13 @@ One line of a List. end is the value on the right, meta the small text under it.
 - `meta?: string`
 - `onPress?: () => void`
 
+## MoreText
+
+A long text cut at three lines, with a button that shows the rest. A text that fits has no button.
+
+- `children: string`
+- `moreLabel: string`
+
 ## Orb
 
 The one floating round action of a screen: it opens the assistant. It lives in the TabBar.
@@ -183,19 +199,44 @@ The one floating round action of a screen: it opens the assistant. It lives in t
 
 ## PersonCard
 
-A person in a list. Without a photo it shows their initials. meta is place and years; send one or two tags; matched marks the ones that fit a filter. label reads the whole card to screen readers.
+A person in a list. Without a photo it shows their initials. meta is place and years; send one or two tags; matched marks the ones that fit a filter. label reads the whole card to screen readers. On the person's own screen leave out onPress and the price, and send rating, ratingNote and verified. flight is the key that lets the card fly to the next Screen.
 
 - `name: string`
 - `role: string`
 - `org: string`
 - `meta: string`
-- `price: string`
-- `priceNote: string`
-- `label: string`
-- `onPress: () => void`
+- `price?: string`
+- `priceNote?: string`
+- `label?: string`
+- `onPress?: () => void`
 - `tone?: Category`
 - `photo?: string`
 - `tags?: PersonTag[]`
+- `rating?: string`
+- `ratingNote?: string`
+- `verified?: string`
+- `flight?: string`
+
+## PriceBar
+
+The footer of something people pay for: the price opens its details, action is the button to go on. label says the price button to screen readers. Goes in Screen's footer.
+
+- `price: string`
+- `note: string`
+- `label: string`
+- `onPress: () => void`
+- `action: ReactNode`
+
+## ReviewCard
+
+What someone said, with their stars out of 5. about is who they are. Several go in an HScroll. starsLabel says the stars to screen readers.
+
+- `author: string`
+- `about: string`
+- `date: string`
+- `stars: number`
+- `starsLabel: string`
+- `children: string`
 
 ## Row
 
@@ -209,7 +250,7 @@ Puts things side by side. between pushes them to the edges; equal gives each the
 
 ## Screen
 
-The frame of every screen: safe areas, gutters, scroll. header stays on top, footer stays at the bottom. soft makes the page light grey, and the glow fades to it; tabBar leaves room for a floating TabBar. ref gives scrollToTop() and scrollToMark(name), for a ScreenMark.
+The frame of every screen: safe areas, gutters, scroll. header stays on top, footer stays at the bottom. soft makes the page light grey, and the glow fades to it; tabBar leaves room for a floating TabBar. ref gives scrollToTop() and scrollToMark(name), for a ScreenMark. lead goes first and is the card that flies here from a list: give the PersonCard of the list a flight key, this Screen flight={useFlight(key, goBack)}, the back arrow flight.leave, and the route the options flightRoute.
 
 - `children: ReactNode`
 - `header?: ReactNode`
@@ -217,6 +258,8 @@ The frame of every screen: safe areas, gutters, scroll. header stays on top, foo
 - `glow?: boolean`
 - `soft?: boolean`
 - `tabBar?: boolean`
+- `lead?: ReactNode`
+- `flight?: Flight`
 - `ref?: Ref<ScreenHandle>`
 
 ## ScreenMark
@@ -259,6 +302,14 @@ One number with its label. size lg is the loud figure of a screen. tone good or 
 - `meta?: string`
 - `tone?: 'ink' | 'good' | 'bad'`
 - `size?: 'md' | 'lg'`
+
+## Steps
+
+How someone got somewhere, in order. The last step is where they are now: it takes the tone and says nowLabel.
+
+- `steps: string[]`
+- `nowLabel: string`
+- `tone?: Category`
 
 ## TabBar
 
