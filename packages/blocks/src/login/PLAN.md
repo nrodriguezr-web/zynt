@@ -53,7 +53,7 @@ Delete this file when the last phase ends.
 - Needs a yes to a package that keeps the session on the phone.
 - The owner creates Mentu's Supabase project. Both email templates, sign-up and magic link, must contain `{{ .Token }}`, or people get a link instead of a code.
 - Going back and sending again to the same email inside a minute is refused by Supabase. Today's flow would say "That didn't go through". Show the wait instead.
-- No log out for now, and You stays blank. Login only appears on the welcome and when someone taps Book.
+- You is blank, and it is where people will look for Log in, Log out and Delete my account. Build those three there.
 - Before the first real person: terms and privacy pages, a second Supabase project so tests never touch real users, and a plan that does not pause after a week without use.
 - Done when a new person gets in with their own email, closes the app and is still in.
 
@@ -61,18 +61,17 @@ Delete this file when the last phase ends.
 
 - Needs a Google Cloud project, a native package and a development build. Expo Go is not enough.
 - Check it on the web too: Mentu also runs there.
-- Before the App Store, people must be able to delete their account inside the app. Also read Apple's rule 4.8: Google login asks for a second option that can hide the person's email.
+- Before the App Store, read Apple's rule 4.8: Google login asks for a second option that can hide the person's email.
 - Done when Google works on iPhone, Android and web.
 
 ## Phase 5: face or fingerprint
 
-- Decide first what it is for. Without log out people never come back to a login, so R8 has no moment to happen. Either add log out before this phase, or ask for the face each time the app opens.
-- Then choose how. Phone unlock is simple, and only works on a phone where the person already logged in. Passkeys work on new phones, need a web domain, and are experimental in Supabase.
+- Build the "Welcome back" screen here (R8). It shows after logging out, which phase 3 adds.
+- Choose how first. Phone unlock is simple, and only works on a phone where the person already logged in. Passkeys work on new phones, need a web domain, and are experimental in Supabase.
 - Recommended: phone unlock.
 - Done when it works on a real iPhone and a real Android, and "Not now" never asks again.
 
 ## Later
 
 - Passwords.
-- You, with Log in, Log out and Delete my account.
 - Plata, and login already plugged in when `pnpm new-product` creates an app.
