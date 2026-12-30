@@ -3,7 +3,6 @@ import { Animated, Easing, StyleSheet, View } from 'react-native';
 
 import { radius, space } from '@lab/tokens';
 
-import { COLUMN } from '../internal/layout';
 import { nativeDriver, useReducedMotion } from '../internal/motion';
 import { useTheme } from '../internal/theme';
 import { softOf, textToneOf, type Category } from '../internal/tones';
@@ -30,7 +29,7 @@ const PACE = [11500, 14500, 13000, 11500];
 /** A wall of cards that drifts slowly, for AuthLayout's stage. A card with mark shows it large over its text, in its tone; a card without mark is text on the app color. It is decoration: screen readers skip it, and it stays still when the phone asks for less motion. */
 export function DriftWall({ cards }: DriftWallProps) {
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const count = size.width < COLUMN ? 3 : 4;
+  const count = size.width < space.column ? 3 : 4;
   const lanes = PACE.slice(0, count).map((pace, lane) => ({ pace, cards: cards.filter((_, i) => i % count === lane) }));
   const fill = size.height * (1 + SPILL.y * 2);
   const width = (size.width * (1 + SPILL.x * 2) - GAP * (count - 1)) / count;

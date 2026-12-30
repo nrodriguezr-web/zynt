@@ -6,7 +6,6 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { radius, space, type } from '@lab/tokens';
 
 import { Arch } from '../internal/Arch';
-import { COLUMN, FITS_BRAND, FITS_HEADLINE, SHORT, TINY, WIDE } from '../internal/layout';
 import { useTheme } from '../internal/theme';
 import { Text, type TextVariant } from '../Text/Text';
 
@@ -17,6 +16,15 @@ export interface AuthLayoutProps {
   headline?: string;
   small?: boolean;
 }
+
+/** From this width both halves fit side by side. */
+const WIDE = 900;
+// Height left above the keyboard: up to SHORT the form gets tighter, up to TINY only the form stays.
+const SHORT = 540;
+const TINY = 415;
+// Height the visual needs to carry its headline, and its brand.
+const FITS_HEADLINE = 260;
+const FITS_BRAND = 118;
 
 const headlineOf = (wide: boolean, small?: boolean): TextVariant => (wide ? (small ? 'displayXl' : 'displayFigure') : small ? 'displaySm' : 'displayXl');
 
@@ -80,7 +88,7 @@ export function AuthLayout({ children, stage, brand, headline, small }: AuthLayo
           <ScrollView
             testID="auth-panel"
             keyboardShouldPersistTaps="handled"
-            style={[styles.panel, { backgroundColor: colors.page }, wide ? { width: Math.min(room.width * 0.44, COLUMN) } : [styles.below, { maxHeight: staged ? free : room.height }, staged && styles.over]]}
+            style={[styles.panel, { backgroundColor: colors.page }, wide ? { width: Math.min(room.width * 0.44, space.column) } : [styles.below, { maxHeight: staged ? free : room.height }, staged && styles.over]]}
             contentContainerStyle={[
               wide && styles.middle,
               { paddingTop: y + (wide || !staged ? insets.top : 0), paddingBottom: y + (typing ? 0 : insets.bottom), paddingHorizontal: wide ? space.xxl : edge },
@@ -105,5 +113,5 @@ const styles = StyleSheet.create({
   below: { flexShrink: 1 },
   over: { marginTop: -radius.xl, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl },
   middle: { flexGrow: 1, justifyContent: 'center' },
-  form: { width: '100%', maxWidth: COLUMN, alignSelf: 'center' },
+  form: { width: '100%', maxWidth: space.column, alignSelf: 'center' },
 });

@@ -6,7 +6,6 @@ import { radius, space } from '@lab/tokens';
 
 import { Icon, type IconName } from '../Icon/Icon';
 import { BAR_HEIGHT, BarSurface } from '../internal/bar';
-import { COLUMN } from '../internal/layout';
 import { nativeDriver, useReducedMotion } from '../internal/motion';
 import { useTheme } from '../internal/theme';
 import { Orb, type OrbProps } from '../Orb/Orb';
@@ -86,7 +85,7 @@ export function TabBar({ items, current, onPress, label, orb }: TabBarProps) {
 
 const styles = StyleSheet.create({
   float: { position: 'absolute', right: 0, left: 0, alignItems: 'center', pointerEvents: 'box-none' },
-  wrap: { width: '100%', maxWidth: COLUMN, flexDirection: 'row', gap: space.sm, paddingHorizontal: space.base, pointerEvents: 'box-none' },
+  wrap: { width: '100%', maxWidth: space.column, flexDirection: 'row', gap: space.sm, paddingHorizontal: space.base, pointerEvents: 'box-none' },
   bar: { flex: 1, minWidth: 0, height: BAR_HEIGHT, padding: space.xs },
   row: { flex: 1, flexDirection: 'row' },
   pill: { position: 'absolute', top: 0, bottom: 0, left: 0, borderRadius: radius.full, opacity: 0.1 },
