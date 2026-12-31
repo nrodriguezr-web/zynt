@@ -40,6 +40,9 @@ export interface FilterSheetProps {
   closeLabel: string;
 }
 
+const AREAS_WIDTH = 152;
+const CHOSEN_LINE = 4;
+
 /** Filters for a long list: areas on the left with how many are on, their options with their results on the right. pickOne makes an area single choice. applyLabel says what people get, like how many results. */
 export function FilterSheet({ open, title, areas, onToggle, onClear, onApply, onClose, clearLabel, applyLabel, closeLabel }: FilterSheetProps) {
   const { colors } = useTheme();
@@ -92,9 +95,9 @@ export function FilterSheet({ open, title, areas, onToggle, onClear, onApply, on
 const styles = StyleSheet.create({
   panes: { flex: 1, flexDirection: 'row' },
   // Wide enough for "Disponibilidad" with its count.
-  areas: { width: 152, flexGrow: 0, flexShrink: 0 },
+  areas: { width: AREAS_WIDTH, flexGrow: 0, flexShrink: 0 },
   areaList: { paddingVertical: space.sm },
-  area: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: space.xs, paddingVertical: space.sm, paddingLeft: space.base - space.xs, paddingRight: space.sm, borderLeftWidth: 4 },
+  area: { minHeight: space.size56, flexDirection: 'row', alignItems: 'center', gap: space.xs, paddingVertical: space.sm, paddingLeft: space.base - space.xs, paddingRight: space.sm, borderLeftWidth: CHOSEN_LINE },
   off: { borderLeftColor: 'transparent' },
   words: { flex: 1, minWidth: 0 },
   options: { flex: 1 },

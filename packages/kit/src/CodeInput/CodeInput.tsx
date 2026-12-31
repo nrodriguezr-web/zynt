@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
-import { radius, space } from '@lab/tokens';
+import { line, radius, space, type } from '@lab/tokens';
 
 import { useTheme } from '../internal/theme';
 import { Text } from '../Text/Text';
@@ -35,7 +35,7 @@ export function CodeInput({ label, value, onChange, error, focusOnOpen }: CodeIn
           {BOXES.map((i) => {
             const strong = error ? colors.error : focused && i === next ? colors.ink : undefined;
             return (
-              <View key={i} testID="code-box" style={[styles.box, { backgroundColor: colors.surfaceCard, borderColor: strong ?? colors.borderStrong }, strong ? { boxShadow: `inset 0 0 0 1px ${strong}` } : null]}>
+              <View key={i} testID="code-box" style={[styles.box, { backgroundColor: colors.surfaceCard, borderColor: strong ?? colors.borderStrong }, strong ? { boxShadow: `inset 0 0 0 ${line.thin}px ${strong}` } : null]}>
                 <Text variant="displayXl" tabular>{value.charAt(i)}</Text>
               </View>
             );
@@ -64,6 +64,6 @@ export function CodeInput({ label, value, onChange, error, focusOnOpen }: CodeIn
 const styles = StyleSheet.create({
   field: { gap: space.sm },
   boxes: { flexDirection: 'row', gap: space.sm },
-  box: { flex: 1, minWidth: 0, minHeight: space.size56, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: radius.sm },
-  real: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, opacity: 0.02, color: 'transparent', fontSize: 16 },
+  box: { flex: 1, minWidth: 0, minHeight: space.size56, alignItems: 'center', justifyContent: 'center', borderWidth: line.thin, borderRadius: radius.sm },
+  real: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, opacity: 0.02, color: 'transparent', fontSize: type.titleSm.fontSize },
 });

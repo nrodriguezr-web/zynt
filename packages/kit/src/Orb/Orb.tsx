@@ -8,6 +8,9 @@ export interface OrbProps {
   onPress: () => void;
 }
 
+/** Rounder than a card, so it shrinks a little more. */
+const PRESSED = 0.95;
+
 /** The one floating round action of a screen: it opens the assistant. It lives in the TabBar. */
 export function Orb({ label, onPress }: OrbProps) {
   return (
@@ -23,5 +26,5 @@ export function Orb({ label, onPress }: OrbProps) {
 
 const styles = StyleSheet.create({
   orb: { width: BAR_HEIGHT, height: BAR_HEIGHT, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
-  pressed: { transform: [{ scale: 0.95 }] },
+  pressed: { transform: [{ scale: PRESSED }] },
 });

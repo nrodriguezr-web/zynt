@@ -17,6 +17,7 @@ export interface AuthLayoutProps {
   small?: boolean;
 }
 
+const MARK = 18;
 /** From this width both halves fit side by side. */
 const WIDE = 900;
 // Height left above the keyboard: up to SHORT the form gets tighter, up to TINY only the form stays.
@@ -79,7 +80,7 @@ export function AuthLayout({ children, stage, brand, headline, small }: AuthLayo
               ) : null}
               {tall > FITS_BRAND ? (
                 <View style={[styles.brand, { top: insets.top + edge, left: edge, backgroundColor: colors.canvas }]}>
-                  <Arch size={18} />
+                  <Arch size={MARK} />
                   <Text variant="titleLg">{brand}</Text>
                 </View>
               ) : null}

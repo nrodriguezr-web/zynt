@@ -1,5 +1,7 @@
 import { Image, StyleSheet } from 'react-native';
 
+import { iconSize } from '@lab/tokens';
+
 import { ButtonFrame } from '../internal/ButtonFrame';
 import logo from './google-logo.png';
 
@@ -17,5 +19,5 @@ export function GoogleButton(props: GoogleButtonProps) {
 }
 
 const styles = StyleSheet.create({
-  logo: { width: 20, height: 20 },
+  logo: { width: iconSize.md, height: iconSize.md },
 });

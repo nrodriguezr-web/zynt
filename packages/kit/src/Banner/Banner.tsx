@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { radius, space } from '@lab/tokens';
+import { press, radius, space } from '@lab/tokens';
 
 import { Icon, type IconName } from '../Icon/Icon';
 import { useTheme } from '../internal/theme';
@@ -14,6 +14,8 @@ export interface BannerProps {
   tone: 'app' | Category;
   onPress: () => void;
 }
+
+const HEIGHT = 112;
 
 /** A tinted card that invites somewhere. The whole card is the button. Several go in an HScroll. */
 export function Banner({ title, children, icon, tone, onPress }: BannerProps) {
@@ -38,8 +40,8 @@ export function Banner({ title, children, icon, tone, onPress }: BannerProps) {
 
 const styles = StyleSheet.create({
   // It grows only when the phone uses larger text.
-  card: { minHeight: 112, flexGrow: 1, flexDirection: 'row', alignItems: 'center', gap: space.base, paddingVertical: space.base, paddingLeft: space.lg, paddingRight: space.base, borderRadius: radius.md },
-  pressed: { transform: [{ scale: 0.98 }] },
+  card: { minHeight: HEIGHT, flexGrow: 1, flexDirection: 'row', alignItems: 'center', gap: space.base, paddingVertical: space.base, paddingLeft: space.lg, paddingRight: space.base, borderRadius: radius.md },
+  pressed: { transform: [{ scale: press.card }] },
   words: { flex: 1, minWidth: 0, gap: space.xs },
-  disc: { width: 48, height: 48, flexShrink: 0, alignItems: 'center', justifyContent: 'center', borderRadius: radius.full },
+  disc: { width: space.size48, height: space.size48, flexShrink: 0, alignItems: 'center', justifyContent: 'center', borderRadius: radius.full },
 });

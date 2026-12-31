@@ -168,9 +168,12 @@ export const space = {
   "md": 12,
   "base": 16,
   "lg": 24,
+  "size24": 24,
   "xl": 32,
+  "size32": 32,
   "size40": 40,
   "xxl": 48,
+  "size48": 48,
   "size56": 56,
   "section": 64,
   "column": 560
@@ -184,6 +187,21 @@ export const radius = {
   "lg": 22,
   "xl": 28,
   "full": 9999
+} as const;
+
+export const iconSize = {
+  "sm": 16,
+  "md": 20,
+  "lg": 24
+} as const;
+
+export const line = {
+  "thin": 1,
+  "strong": 2
+} as const;
+
+export const press = {
+  "card": 0.98
 } as const;
 
 export const shadow = {

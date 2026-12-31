@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
-import { radius, space } from '@lab/tokens';
+import { line, radius, space } from '@lab/tokens';
 
 import { useTheme } from '../internal/theme';
 import { lineOf, softOf } from '../internal/tones';
@@ -23,5 +23,5 @@ export function Tag({ children, variant = 'neutral' }: TagProps) {
 }
 
 const styles = StyleSheet.create({
-  tag: { alignSelf: 'flex-start', maxWidth: '100%', minHeight: 24, justifyContent: 'center', paddingHorizontal: space.sm, borderWidth: 1, borderRadius: radius.full },
+  tag: { alignSelf: 'flex-start', maxWidth: '100%', minHeight: space.size24, justifyContent: 'center', paddingHorizontal: space.sm, borderWidth: line.thin, borderRadius: radius.full },
 });

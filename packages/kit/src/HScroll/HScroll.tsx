@@ -11,6 +11,7 @@ export interface HScrollProps {
 }
 
 const GAP = space.sm;
+const DOT = 8;
 // The web ignores snapToInterval, so there the browser does the stopping.
 const web = Platform.OS === 'web';
 const webRow = { flexGrow: 0, scrollSnapType: 'x mandatory', scrollPaddingLeft: space.base } as ViewStyle;
@@ -61,6 +62,6 @@ const styles = StyleSheet.create({
   bleed: { flexGrow: 0, marginHorizontal: -space.base },
   content: { gap: GAP, paddingHorizontal: space.base },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: space.xs },
-  dot: { width: 8, height: 8, borderRadius: radius.full },
-  on: { width: 16 },
+  dot: { width: DOT, height: DOT, borderRadius: radius.full },
+  on: { width: DOT * 2 },
 });

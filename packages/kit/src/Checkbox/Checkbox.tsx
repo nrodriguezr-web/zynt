@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { radius, space } from '@lab/tokens';
+import { iconSize, line, radius, space } from '@lab/tokens';
 
 import { Icon } from '../Icon/Icon';
 import { useTheme } from '../internal/theme';
@@ -14,6 +14,8 @@ export interface CheckboxProps {
   count?: number;
   disabled?: boolean;
 }
+
+const DOT = 8;
 
 /** A choice and its words; the whole line is the button. kind one is round, for picking a single option. count is the muted number on the right. */
 export function Checkbox({ children, checked, onChange, kind = 'many', count, disabled = false }: CheckboxProps) {
@@ -32,7 +34,7 @@ export function Checkbox({ children, checked, onChange, kind = 'many', count, di
     >
       <View style={[styles.box, round && styles.round, fill]}>
         {checked && round ? <View style={[styles.dot, { backgroundColor: colors.canvas }]} /> : null}
-        {checked && !round ? <Icon name="check" size={20} stroke={2.4} tone="canvas" /> : null}
+        {checked && !round ? <Icon name="check" size={iconSize.md} stroke={2.4} tone="canvas" /> : null}
       </View>
       <View style={styles.words}>
         <Text variant="titleSm" weight="regular" tone={disabled ? 'muted' : 'ink'}>{children}</Text>
@@ -43,9 +45,9 @@ export function Checkbox({ children, checked, onChange, kind = 'many', count, di
 }
 
 const styles = StyleSheet.create({
-  line: { flexDirection: 'row', alignItems: 'center', gap: space.base, minHeight: 56, paddingVertical: space.sm },
-  box: { width: 24, height: 24, flexShrink: 0, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: radius.xs },
+  line: { flexDirection: 'row', alignItems: 'center', gap: space.base, minHeight: space.size56, paddingVertical: space.sm },
+  box: { width: space.size24, height: space.size24, flexShrink: 0, alignItems: 'center', justifyContent: 'center', borderWidth: line.thin, borderRadius: radius.xs },
   round: { borderRadius: radius.full },
-  dot: { width: 8, height: 8, borderRadius: radius.full },
+  dot: { width: DOT, height: DOT, borderRadius: radius.full },
   words: { flex: 1, minWidth: 0 },
 });

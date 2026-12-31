@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { space } from '@lab/tokens';
+import { line, space } from '@lab/tokens';
 
 import { useTheme } from '../internal/theme';
 import { Text } from '../Text/Text';
@@ -31,7 +31,7 @@ export function PriceBar({ price, note, label, onPress, action }: PriceBarProps)
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: space.base },
-  line: { position: 'absolute', top: -space.base, right: -space.base, left: -space.base, height: 1 },
+  line: { position: 'absolute', top: -space.base, right: -space.base, left: -space.base, height: line.thin },
   price: { flex: 1, minWidth: 0, alignItems: 'flex-start', gap: space.xs },
-  underline: { borderBottomWidth: 1 },
+  underline: { borderBottomWidth: line.thin },
 });
