@@ -172,7 +172,8 @@ export const space = {
   "size40": 40,
   "xxl": 48,
   "size56": 56,
-  "section": 64
+  "section": 64,
+  "column": 560
 } as const;
 
 export const radius = {

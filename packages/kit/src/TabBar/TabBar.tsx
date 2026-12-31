@@ -85,7 +85,7 @@ export function TabBar({ items, current, onPress, label, orb }: TabBarProps) {
 
 const styles = StyleSheet.create({
   float: { position: 'absolute', right: 0, left: 0, alignItems: 'center', pointerEvents: 'box-none' },
-  wrap: { width: '100%', maxWidth: 560, flexDirection: 'row', gap: space.sm, paddingHorizontal: space.base, pointerEvents: 'box-none' },
+  wrap: { width: '100%', maxWidth: space.column, flexDirection: 'row', gap: space.sm, paddingHorizontal: space.base, pointerEvents: 'box-none' },
   bar: { flex: 1, minWidth: 0, height: BAR_HEIGHT, padding: space.xs },
   row: { flex: 1, flexDirection: 'row' },
   pill: { position: 'absolute', top: 0, bottom: 0, left: 0, borderRadius: radius.full, opacity: 0.1 },

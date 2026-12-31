@@ -92,7 +92,7 @@ export function ScreenMark({ name, children }: ScreenMarkProps) {
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  column: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: space.base },
+  column: { width: '100%', maxWidth: space.column, alignSelf: 'center', paddingHorizontal: space.base },
   content: { gap: space.lg, paddingTop: space.sm },
   lead: { zIndex: 1 },
   body: { gap: space.lg },

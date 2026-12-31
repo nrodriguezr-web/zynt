@@ -16,10 +16,12 @@ export interface InputProps {
   error?: string;
   suffix?: string;
   kind?: 'text' | 'amount' | 'email' | 'password';
+  focusOnOpen?: boolean;
+  onSubmit?: () => void;
 }
 
-/** One field with its label. kind amount is large with a number keyboard. error replaces hint and says what to do next. */
-export function Input({ label, value, onChange, placeholder, hint, error, suffix, kind = 'text' }: InputProps) {
+/** One field with its label. kind amount is large with a number keyboard. error replaces hint and says what to do next. kind email lets the phone fill it in. focusOnOpen opens the keyboard with the screen; onSubmit runs from the keyboard's own button, and the keyboard stays open. */
+export function Input({ label, value, onChange, placeholder, hint, error, suffix, kind = 'text', focusOnOpen, onSubmit }: InputProps) {
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
   const amount = kind === 'amount';
@@ -32,12 +34,18 @@ export function Input({ label, value, onChange, placeholder, hint, error, suffix
           accessibilityLabel={label}
           accessibilityHint={error ?? hint}
           autoCapitalize={kind === 'text' ? 'sentences' : 'none'}
+          autoComplete={kind === 'email' ? 'email' : undefined}
+          autoCorrect={kind === 'email' ? false : undefined}
+          autoFocus={focusOnOpen}
+          blurOnSubmit={onSubmit ? false : undefined}
           keyboardType={amount ? 'numeric' : kind === 'email' ? 'email-address' : 'default'}
           onBlur={() => setFocused(false)}
           onChangeText={onChange}
           onFocus={() => setFocused(true)}
+          onSubmitEditing={onSubmit}
           placeholder={placeholder}
           placeholderTextColor={colors.muted}
+          returnKeyType={onSubmit ? 'go' : undefined}
           secureTextEntry={kind === 'password'}
           style={[styles.text, { color: colors.ink, fontFamily: fontFor(amount ? '600' : '400'), fontSize: amount ? 26 : type.titleSm.fontSize }]}
           value={value}
@@ -53,5 +61,5 @@ const styles = StyleSheet.create({
   field: { gap: space.sm },
   box: { flexDirection: 'row', alignItems: 'center', gap: space.sm, height: 48, paddingHorizontal: space.base, borderWidth: 1, borderRadius: radius.sm },
   tall: { height: 56 },
-  text: { flex: 1, minWidth: 0, height: '100%' },
+  text: { flex: 1, minWidth: 0, height: '100%', outlineStyle: 'solid', outlineWidth: 0 },
 });
