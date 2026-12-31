@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
-import { radius, shadow, space } from '@lab/tokens';
+import { line, radius, shadow, space } from '@lab/tokens';
 
 import { useTheme } from './theme';
 
@@ -15,5 +15,5 @@ export function BarSurface() {
 }
 
 const styles = StyleSheet.create({
-  surface: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderWidth: 1, borderRadius: radius.full, opacity: 0.96 },
+  surface: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderWidth: line.thin, borderRadius: radius.full, opacity: 0.96 },
 });

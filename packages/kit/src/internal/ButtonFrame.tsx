@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
 
-import { radius, space, type Palette } from '@lab/tokens';
+import { line, radius, space, type Palette } from '@lab/tokens';
 
 import { Text, type TextTone } from '../Text/Text';
 import { useTheme } from './theme';
@@ -64,8 +64,8 @@ export function ButtonFrame({ children, onPress, variant, small, fullWidth, disa
 }
 
 const styles = StyleSheet.create({
-  base: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, borderWidth: 1, alignSelf: 'flex-start' },
-  medium: { height: 48, paddingHorizontal: space.lg, borderRadius: radius.sm },
-  small: { height: 32, paddingHorizontal: space.base, borderRadius: radius.full },
+  base: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, borderWidth: line.thin, alignSelf: 'flex-start' },
+  medium: { height: space.size48, paddingHorizontal: space.lg, borderRadius: radius.sm },
+  small: { height: space.size32, paddingHorizontal: space.base, borderRadius: radius.full },
   full: { alignSelf: 'stretch' },
 });

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text as NativeText, TextInput, View } from 'react-native';
 
-import { radius, shadow, space, type } from '@lab/tokens';
+import { iconSize, line, radius, shadow, space, type } from '@lab/tokens';
 
 import { Icon } from '../Icon/Icon';
 import { IconButton } from '../IconButton/IconButton';
@@ -25,7 +25,7 @@ export function Search({ value, onChange, placeholder, label, clearLabel }: Sear
     <View style={[styles.pill, { backgroundColor: colors.canvas, borderColor: focused ? colors.ink : 'transparent', boxShadow: shadow.float[scheme] }]}>
       {/* The kit writes the placeholder itself: a field cannot size itself to its words, so it would cut them off or lose the center. With very large text they shrink to fit. */}
       <View aria-hidden style={[styles.hint, !open && styles.centered]}>
-        <Icon name="search" size={20} stroke={2} tone="muted" />
+        <Icon name="search" size={iconSize.md} stroke={2} tone="muted" />
         <View style={styles.words}>
           {value === '' ? <NativeText adjustsFontSizeToFit numberOfLines={1} style={[styles.type, { color: colors.muted }]}>{placeholder}</NativeText> : null}
         </View>
@@ -47,10 +47,10 @@ export function Search({ value, onChange, placeholder, label, clearLabel }: Sear
 }
 
 const styles = StyleSheet.create({
-  pill: { height: 48, flexDirection: 'row', alignItems: 'center', paddingRight: space.xxs, borderWidth: 2, borderRadius: radius.full },
+  pill: { height: space.size48, flexDirection: 'row', alignItems: 'center', paddingRight: space.xxs, borderWidth: line.strong, borderRadius: radius.full },
   hint: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.base, pointerEvents: 'none' },
   centered: { justifyContent: 'center' },
   words: { flexShrink: 1, minWidth: 0 },
-  field: { flex: 1, minWidth: 0, height: '100%', paddingVertical: 0, paddingLeft: space.base + 20 + space.sm, paddingRight: space.sm, borderRadius: radius.full, outlineStyle: 'solid', outlineWidth: 0 },
+  field: { flex: 1, minWidth: 0, height: '100%', paddingVertical: 0, paddingLeft: space.base + iconSize.md + space.sm, paddingRight: space.sm, borderRadius: radius.full, outlineStyle: 'solid', outlineWidth: 0 },
   type: { fontFamily: fontFor('400'), fontSize: type.titleSm.fontSize },
 });

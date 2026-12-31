@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
-import { space } from '@lab/tokens';
+import { iconSize, space } from '@lab/tokens';
 
 import { Icon, type IconName } from '../Icon/Icon';
 import { Text } from '../Text/Text';
@@ -15,7 +15,7 @@ export interface IconLineProps {
 export function IconLine({ icon, children, tone = 'muted' }: IconLineProps) {
   return (
     <View style={styles.row}>
-      <Icon name={icon} size={16} stroke={2} tone={tone} />
+      <Icon name={icon} size={iconSize.sm} stroke={2} tone={tone} />
       <View style={styles.words}>
         <Text variant="bodySm" tone="body">{children}</Text>
       </View>

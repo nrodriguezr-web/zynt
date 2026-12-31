@@ -37,6 +37,9 @@ export function buildTokens(json) {
     out('colors', colors),
     out('space', scale(json.spacing.tokens, /^space-/)),
     out('radius', scale(json.radius.tokens, /^radius-/)),
+    out('iconSize', scale(json.icon.tokens, /^icon-/)),
+    out('line', scale(json.line.tokens, /^line-/)),
+    out('press', scale(json.press.tokens, /^press-/)),
     out('shadow', Object.fromEntries(json.shadow.tokens.map((t) => [camel(t.name.replace(/^shadow-/, '')), t.value]))),
     out('type', type),
   ].join('\n');

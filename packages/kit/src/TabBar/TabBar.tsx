@@ -25,6 +25,9 @@ export interface TabBarProps {
   orb?: OrbProps;
 }
 
+const SWELL_MS = 150;
+const SETTLE_MS = 270;
+
 /** The pill behind the current tab. It slides to the new one and swells on the way. */
 function Pill({ at, width }: { at: number; width: number }) {
   const { colors } = useTheme();
@@ -42,8 +45,8 @@ function Pill({ at, width }: { at: number; width: number }) {
     Animated.parallel([
       Animated.spring(slide, { toValue: at, stiffness: 260, damping: 22, mass: 1, useNativeDriver: nativeDriver }),
       Animated.sequence([
-        Animated.timing(swell, { toValue: 1, duration: 150, useNativeDriver: nativeDriver }),
-        Animated.timing(swell, { toValue: 0, duration: 270, useNativeDriver: nativeDriver }),
+        Animated.timing(swell, { toValue: 1, duration: SWELL_MS, useNativeDriver: nativeDriver }),
+        Animated.timing(swell, { toValue: 0, duration: SETTLE_MS, useNativeDriver: nativeDriver }),
       ]),
     ]).start();
   }, [at, reduced, slide, swell]);

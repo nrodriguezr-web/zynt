@@ -1,6 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { space } from '@lab/tokens';
+import { line, space } from '@lab/tokens';
 
 import { Icon, type IconName } from '../Icon/Icon';
 import { CountDot } from '../internal/CountDot';
@@ -27,6 +27,9 @@ export interface CategoryStripProps {
   label: string;
   filters?: CategoryFilters;
 }
+
+const ITEM_WIDTH = 64;
+const DIVIDER_HEIGHT = 40;
 
 function Words({ icon, text, on, count = 0 }: { icon: IconName; text: string; on: boolean; count?: number }) {
   return (
@@ -71,8 +74,8 @@ const styles = StyleSheet.create({
   bleed: { flexGrow: 0, marginHorizontal: -space.base },
   content: { alignItems: 'center', gap: space.base, paddingHorizontal: space.base },
   items: { flexDirection: 'row', gap: space.lg },
-  item: { minWidth: 64, alignItems: 'center', gap: space.sm, paddingVertical: space.sm, borderBottomWidth: 2 },
+  item: { minWidth: ITEM_WIDTH, alignItems: 'center', gap: space.sm, paddingVertical: space.sm, borderBottomWidth: line.strong },
   off: { borderBottomColor: 'transparent' },
-  divider: { width: 1, height: 40 },
+  divider: { width: line.thin, height: DIVIDER_HEIGHT },
   count: { position: 'absolute', top: -space.xs, right: -space.sm },
 });

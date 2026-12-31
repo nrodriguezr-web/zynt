@@ -46,7 +46,7 @@ git init -b main && git add -A && git commit -m "V0: rails"
 
 ## What verify blocks
 
-Raw React Native UI, styles and colors outside the kit, UI libraries nobody approved, imports that point up or sideways, screens that skip the data path, missing or empty tests, switched-off checks, files over 200 lines, features over 30,000 tokens, unused files, the same component written twice, building past an unfinished spec, features without a spec, and rules without a test.
+Raw React Native UI, styles and colors outside the kit, sizes, spacing, corners, borders, text sizes and animation times typed by hand in the kit, UI libraries nobody approved, imports that point up or sideways, screens that skip the data path, missing or empty tests, switched-off checks, files over 200 lines, features over 30,000 tokens, unused files, the same component written twice, building past an unfinished spec, features without a spec, and rules without a test.
 
 The limits and the approved packages are in `zynt.config.json`. An exception there needs a reason, and `pnpm report` counts it.
 

@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Image, StyleSheet, View, type ViewInstance } from 'react-native';
 
-import { radius, space } from '@lab/tokens';
+import { iconSize, radius, space } from '@lab/tokens';
 
 import { AppCard } from '../AppCard/AppCard';
 import { Icon } from '../Icon/Icon';
@@ -35,6 +35,8 @@ export interface PersonCardProps {
   verified?: string;
   flight?: string;
 }
+
+const PHOTO = 96;
 
 /** First and last name: "Ana María Ruiz" is AR. */
 const initialsOf = (name: string) => {
@@ -75,14 +77,14 @@ export function PersonCard({ name, role, org, meta, price, priceNote, label, onP
               </Stack>
               {rating ? (
                 <Row gap="xs" wrap>
-                  <Icon name="star" size={16} filled />
+                  <Icon name="star" size={iconSize.sm} filled />
                   <Text variant="bodySm" weight="strong" tabular>{rating}</Text>
                   {ratingNote ? <Text variant="bodySm" tone="muted">{`· ${ratingNote}`}</Text> : null}
                 </Row>
               ) : null}
               {verified ? (
                 <Row gap="xs">
-                  <Icon name="shield" size={16} tone="good" />
+                  <Icon name="shield" size={iconSize.sm} tone="good" />
                   <Text variant="bodySm">{verified}</Text>
                 </Row>
               ) : null}
@@ -103,7 +105,7 @@ export function PersonCard({ name, role, org, meta, price, priceNote, label, onP
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start', gap: space.base },
-  thumb: { width: 96, height: 96, flexShrink: 0, alignItems: 'center', justifyContent: 'center', overflow: 'hidden', borderRadius: radius.sm },
-  photo: { position: 'absolute', top: 0, left: 0, width: 96, height: 96 },
+  thumb: { width: PHOTO, height: PHOTO, flexShrink: 0, alignItems: 'center', justifyContent: 'center', overflow: 'hidden', borderRadius: radius.sm },
+  photo: { position: 'absolute', top: 0, left: 0, width: PHOTO, height: PHOTO },
   words: { flex: 1, minWidth: 0 },
 });

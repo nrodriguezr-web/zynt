@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { radius, shadow, space } from '@lab/tokens';
+import { line, press, radius, shadow, space } from '@lab/tokens';
 
 import { useTheme } from '../internal/theme';
 import { Row } from '../Row/Row';
@@ -21,7 +21,7 @@ export interface AppCardProps {
 /** A floating surface for one idea. With onPress the whole card is a button; give it a label. outline swaps the shadow for a thin line, for long lists of cards. */
 export function AppCard({ children, title, note, action, onPress, label, outline }: AppCardProps) {
   const { colors, scheme } = useTheme();
-  const surface = [styles.card, { backgroundColor: colors.surfaceCard }, outline ? { borderWidth: 1, borderColor: colors.hairline } : { boxShadow: shadow.float[scheme] }];
+  const surface = [styles.card, { backgroundColor: colors.surfaceCard }, outline ? { borderWidth: line.thin, borderColor: colors.hairline } : { boxShadow: shadow.float[scheme] }];
   const side = action ?? (note ? <Text variant="captionSm" tone="muted">{note}</Text> : null);
   const body = (
     <Stack>
@@ -44,5 +44,5 @@ export function AppCard({ children, title, note, action, onPress, label, outline
 
 const styles = StyleSheet.create({
   card: { padding: space.base, borderRadius: radius.md },
-  pressed: { transform: [{ scale: 0.98 }] },
+  pressed: { transform: [{ scale: press.card }] },
 });

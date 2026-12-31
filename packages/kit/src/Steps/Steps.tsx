@@ -35,7 +35,7 @@ export function Steps({ steps, nowLabel, tone = 'green' }: StepsProps) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 56, paddingVertical: space.sm },
-  disc: { width: 40, height: 40, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: space.size56, paddingVertical: space.sm },
+  disc: { width: space.size40, height: space.size40, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
   words: { flex: 1, minWidth: 0 },
 });

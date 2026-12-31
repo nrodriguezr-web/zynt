@@ -1,7 +1,7 @@
 import { Children, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { radius, space } from '@lab/tokens';
+import { iconSize, line, radius, space } from '@lab/tokens';
 
 import { Icon, type IconName } from '../Icon/Icon';
 import { useTheme } from '../internal/theme';
@@ -17,7 +17,7 @@ export function List({ children }: ListProps) {
   return (
     <View>
       {Children.toArray(children).map((child, i) => (
-        <View key={i} style={i > 0 && { borderTopWidth: 1, borderTopColor: colors.hairline }}>
+        <View key={i} style={i > 0 && { borderTopWidth: line.thin, borderTopColor: colors.hairline }}>
           {child}
         </View>
       ))}
@@ -42,7 +42,7 @@ export function ListRow({ title, subtitle, icon, end, endTone = 'ink', meta, onP
     <>
       {icon ? (
         <View style={[styles.disc, { backgroundColor: colors.surfaceStrong }]}>
-          <Icon name={icon} size={20} />
+          <Icon name={icon} size={iconSize.md} />
         </View>
       ) : null}
       <View style={styles.words}>
@@ -66,8 +66,8 @@ export function ListRow({ title, subtitle, icon, end, endTone = 'ink', meta, onP
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 56, paddingVertical: space.sm, borderRadius: radius.sm },
-  disc: { width: 40, height: 40, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: space.size56, paddingVertical: space.sm, borderRadius: radius.sm },
+  disc: { width: space.size40, height: space.size40, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
   words: { flex: 1, minWidth: 0, gap: space.xs },
   end: { alignItems: 'flex-end', gap: space.xxs },
 });

@@ -1,6 +1,7 @@
 // Zynt's own rules. Pure functions: they read a map of files and return problems.
 import path from 'node:path';
 import ts from 'typescript';
+import { rawValuesOf } from './raw-values.mjs';
 
 const CODE = /\.(ts|tsx)$/;
 const TEST = /\.test\.(ts|tsx)$/;
@@ -128,6 +129,9 @@ function checkSyntax(ctx, file, source, z) {
     }
     const literal = ts.isStringLiteralLike(n) || ts.isTemplateHead(n) || ts.isTemplateMiddle(n) || ts.isTemplateTail(n);
     if (literal && z.zone !== 'tokens' && COLOR.test(n.text)) ctx.report('no-raw-color', file, `Hardcoded color "${n.text}". Colors live in packages/tokens.`, lineOf(n));
+    if (!isTest(file) && (z.zone === 'kit' || isScreenCode(z))) {
+      for (const raw of rawValuesOf(n, z.zone === 'kit')) ctx.report(raw.rule, file, raw.message, lineOf(raw.node));
+    }
     if (isTest(file) && ts.isPropertyAccessExpression(n) && ['skip', 'only', 'todo'].includes(n.name.text) && /^(it|test|describe)$/.test(n.expression.getText(source))) {
       ctx.report('no-bypass', file, `${n.getText(source)} turns tests off.`, lineOf(n));
     }

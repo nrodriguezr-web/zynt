@@ -16,6 +16,8 @@ export interface ReviewCardProps {
   children: string;
 }
 
+const STAR = 12;
+
 /** What someone said, with their stars out of 5. about is who they are. Several go in an HScroll. starsLabel says the stars to screen readers. */
 export function ReviewCard({ author, about, date, stars, starsLabel, children }: ReviewCardProps) {
   return (
@@ -27,7 +29,7 @@ export function ReviewCard({ author, about, date, stars, starsLabel, children }:
         </Stack>
         <View style={styles.line}>
           <View accessible accessibilityRole="image" accessibilityLabel={starsLabel} style={styles.stars}>
-            {[1, 2, 3, 4, 5].map((n) => <Icon key={n} name="star" size={12} filled={n <= stars} />)}
+            {[1, 2, 3, 4, 5].map((n) => <Icon key={n} name="star" size={STAR} filled={n <= stars} />)}
           </View>
           <Text variant="captionSm" tone="muted">{`· ${date}`}</Text>
         </View>

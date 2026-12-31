@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { radius, space } from '@lab/tokens';
+import { iconSize, line, radius, space } from '@lab/tokens';
 
 import { Icon } from '../Icon/Icon';
 import { useReducedMotion } from '../internal/motion';
@@ -18,6 +18,9 @@ export interface BottomSheetProps {
   closeLabel?: string;
   full?: boolean;
 }
+
+const GRAB_WIDTH = 40;
+const GRAB_HEIGHT = 4;
 
 /** A panel that rises over the screen for one short task. actions stay pinned at the bottom. full is tall and edge to edge, for content that scrolls on its own. */
 export function BottomSheet({ open, title, onClose, children, actions, closeLabel = 'Close', full }: BottomSheetProps) {
@@ -35,7 +38,7 @@ export function BottomSheet({ open, title, onClose, children, actions, closeLabe
               <Text variant="displayLg" heading>{title}</Text>
             </View>
             <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={[styles.close, { backgroundColor: colors.surfaceStrong }]}>
-              <Icon name="close" size={20} />
+              <Icon name="close" size={iconSize.md} />
             </Pressable>
           </View>
           {full ? (
@@ -59,11 +62,11 @@ const styles = StyleSheet.create({
   tall: { height: '88%', gap: 0, paddingHorizontal: 0 },
   tallHead: { padding: space.base },
   tallFoot: { paddingHorizontal: space.base, paddingTop: space.base },
-  panes: { flex: 1, minHeight: 0, borderTopWidth: 1, borderBottomWidth: 1 },
-  grab: { width: 40, height: 4, borderRadius: 2, alignSelf: 'center' },
+  panes: { flex: 1, minHeight: 0, borderTopWidth: line.thin, borderBottomWidth: line.thin },
+  grab: { width: GRAB_WIDTH, height: GRAB_HEIGHT, borderRadius: radius.full, alignSelf: 'center' },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   title: { flex: 1, minWidth: 0 },
-  close: { width: 40, height: 40, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
+  close: { width: space.size40, height: space.size40, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
   body: { flexGrow: 0, flexShrink: 1 },
   content: { gap: space.base },
 });

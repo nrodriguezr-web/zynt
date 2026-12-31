@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { radius } from '@lab/tokens';
+import { iconSize, line, radius, space } from '@lab/tokens';
 
 import { Icon, type IconName } from '../Icon/Icon';
 import { useTheme } from '../internal/theme';
@@ -26,7 +26,7 @@ export function IconButton({ icon, label, onPress, variant = 'outline' }: IconBu
             { backgroundColor: pressed ? colors.surfaceSoft : outline ? colors.canvas : colors.surfaceStrong, borderColor: outline ? colors.hairline : 'transparent' },
           ]}
         >
-          <Icon name={icon} size={outline ? 18 : 16} stroke={2} />
+          <Icon name={icon} size={outline ? iconSize.md : iconSize.sm} stroke={2} />
         </View>
       )}
     </Pressable>
@@ -35,8 +35,8 @@ export function IconButton({ icon, label, onPress, variant = 'outline' }: IconBu
 
 const styles = StyleSheet.create({
   // circle looks 32 but the finger still gets 40.
-  target: { width: 40, height: 40, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
-  disc: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: radius.full },
-  outline: { width: 40, height: 40 },
-  circle: { width: 32, height: 32 },
+  target: { width: space.size40, height: space.size40, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
+  disc: { alignItems: 'center', justifyContent: 'center', borderWidth: line.thin, borderRadius: radius.full },
+  outline: { width: space.size40, height: space.size40 },
+  circle: { width: space.size32, height: space.size32 },
 });

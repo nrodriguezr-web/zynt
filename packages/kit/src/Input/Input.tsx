@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
-import { radius, space, type } from '@lab/tokens';
+import { line, radius, space, type } from '@lab/tokens';
 
 import { fontFor } from '../internal/fonts';
 import { useTheme } from '../internal/theme';
@@ -47,7 +47,7 @@ export function Input({ label, value, onChange, placeholder, hint, error, suffix
           placeholderTextColor={colors.muted}
           returnKeyType={onSubmit ? 'go' : undefined}
           secureTextEntry={kind === 'password'}
-          style={[styles.text, { color: colors.ink, fontFamily: fontFor(amount ? '600' : '400'), fontSize: amount ? 26 : type.titleSm.fontSize }]}
+          style={[styles.text, { color: colors.ink, fontFamily: fontFor(amount ? '600' : '400'), fontSize: (amount ? type.displayXl : type.titleSm).fontSize }]}
           value={value}
         />
         {suffix ? <Text tone="muted">{suffix}</Text> : null}
@@ -59,7 +59,7 @@ export function Input({ label, value, onChange, placeholder, hint, error, suffix
 
 const styles = StyleSheet.create({
   field: { gap: space.sm },
-  box: { flexDirection: 'row', alignItems: 'center', gap: space.sm, height: 48, paddingHorizontal: space.base, borderWidth: 1, borderRadius: radius.sm },
-  tall: { height: 56 },
+  box: { flexDirection: 'row', alignItems: 'center', gap: space.sm, height: space.size48, paddingHorizontal: space.base, borderWidth: line.thin, borderRadius: radius.sm },
+  tall: { height: space.size56 },
   text: { flex: 1, minWidth: 0, height: '100%', outlineStyle: 'solid', outlineWidth: 0 },
 });
