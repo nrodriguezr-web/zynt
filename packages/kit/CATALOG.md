@@ -48,7 +48,7 @@ A tinted card that invites somewhere. The whole card is the button. Several go i
 
 ## BottomSheet
 
-A panel that rises over the screen for one short task. actions stay pinned at the bottom. full is tall and edge to edge, for content that scrolls on its own.
+A panel that rises over the screen for one short task. actions stay pinned at the bottom. onBack puts an arrow before the title, for a task with steps; Android's own back uses it too. full is tall and edge to edge, for content that scrolls on its own.
 
 - `open: boolean`
 - `title: string`
@@ -56,6 +56,8 @@ A panel that rises over the screen for one short task. actions stay pinned at th
 - `children: ReactNode`
 - `actions?: ReactNode`
 - `closeLabel?: string`
+- `onBack?: () => void`
+- `backLabel?: string`
 - `full?: boolean`
 
 ## Button

@@ -4,5 +4,5 @@ export const product = defineProduct({
   name: 'Mentu',
   slug: 'mentu',
   theme: 'mentu',
-  features: ['home', 'nav', 'mentor'],
+  features: ['home', 'nav', 'mentor', 'login'],
 });

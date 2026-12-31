@@ -13,6 +13,8 @@ For final-year students and people early in their career, Mentu is the way to ta
 2. Mentor profile: decide if this is the right person
 3. Book: pick a length, a day and a time (blank for now)
 
+People can look around without an account; booking asks them to log in.
+
 ## Out of scope
 
 - What goes inside Book, Sessions, You, Saved and Guidance: they open blank

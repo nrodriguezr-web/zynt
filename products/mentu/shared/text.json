@@ -69,7 +69,9 @@
    "book": "Book",
    "today": "Today",
    "tomorrow": "Tomorrow",
-   "bogotaTime": "Bogotá time"
+   "bogotaTime": "Bogotá time",
+   "loginHeadline": "Talk to someone who has the job you want",
+   "loginToBook": "Log in to book with {name}"
   },
   "es": {
    "search": "Encuentra tu mentor",
@@ -140,7 +142,9 @@
    "book": "Reservar",
    "today": "Hoy",
    "tomorrow": "Mañana",
-   "bogotaTime": "hora de Bogotá"
+   "bogotaTime": "hora de Bogotá",
+   "loginHeadline": "Habla con alguien que ya tiene el trabajo que quieres",
+   "loginToBook": "Entra para reservar con {name}"
   }
  },
  "industries": [
