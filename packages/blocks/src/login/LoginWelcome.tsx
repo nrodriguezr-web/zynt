@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { AuthLayout, IconButton, Row, Stack, Text } from '@lab/kit';
 
 import type { LoginUser } from './flow';
-import { headOf } from './head';
+import { headOf, placeOf } from './head';
 import { LoginStep } from './LoginStep';
 import type { AuthPort, LoginSwitches } from './port';
 import { useLogin } from './use-login';
@@ -28,14 +28,21 @@ export function LoginWelcome({ auth, switches, lang, brand, headline, stage, onD
   const words = LOGIN_WORDS[lang];
   const { state, send } = useLogin(auth, switches, onDone);
   const { title, text, back } = headOf(state, words);
+  const leave = onBrowse && {
+    label: words.browse,
+    onPress: () => {
+      send({ type: 'cancelled' }); // nothing that is still loading may log them in while the welcome fades
+      onBrowse();
+    },
+  };
   return (
-    <AuthLayout brand={brand} headline={headline} stage={stage} small={state.step !== 'welcome'}>
+    <AuthLayout brand={brand} headline={headline} stage={stage} small={state.step !== 'welcome'} step={placeOf(state)}>
       {back ? <Row><IconButton icon="chevronLeft" label={back} onPress={() => send({ type: 'back' })} /></Row> : null}
       <Stack gap="sm">
         <Text variant="displayLg" heading>{title}</Text>
         {text ? <Text tone="muted">{text}</Text> : null}
       </Stack>
-      <LoginStep state={state} send={send} words={words} google={switches.google} leave={onBrowse && { label: words.browse, onPress: onBrowse }} />
+      <LoginStep state={state} send={send} words={words} google={switches.google} leave={leave} />
     </AuthLayout>
   );
 }

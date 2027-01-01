@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { Text } from '@lab/kit';
+import { Keyboard } from 'react-native';
 
 import { LoginWelcome, type LoginWelcomeProps } from './LoginWelcome';
 import type { AuthPort } from './port';
@@ -132,4 +133,35 @@ it('goes back a step, and a late answer does not move me', async () => {
   await tap('Volver');
   await pass(700);
   expect(screen.getByText('Entra o crea tu cuenta')).toBeTruthy();
+});
+
+it('R20: the old step is still there, out of reach, while the new one arrives', async () => {
+  const hidden = { includeHiddenElements: true };
+  await show();
+  await tap('Continuar con correo');
+  expect(screen.getByLabelText('Correo').props.autoFocus).toBe(true);
+  expect(screen.queryByText('Entra o crea tu cuenta')).toBeNull();
+  expect(screen.getByText('Entra o crea tu cuenta', hidden)).toBeTruthy();
+  await pass(1000);
+  expect(screen.queryByText('Entra o crea tu cuenta', hidden)).toBeNull();
+});
+
+it('R20: the keyboard leaves at once when the next step has no field, and stays when it has one', async () => {
+  const dismiss = jest.spyOn(Keyboard, 'dismiss');
+  await show();
+  dismiss.mockClear();
+  await toCode();
+  expect(dismiss).not.toHaveBeenCalled();
+  await tap('Cambiar correo');
+  expect(dismiss).not.toHaveBeenCalled();
+  await tap('Volver');
+  expect(dismiss).toHaveBeenCalledTimes(1);
+});
+
+it('R12: looking around while Google loads does not log me in later', async () => {
+  await show({ onBrowse: jest.fn(), switches: { google: true, device: false } });
+  await tap('Continuar con Google');
+  await tap('Mirar primero');
+  await pass(700);
+  expect(onDone).not.toHaveBeenCalled();
 });

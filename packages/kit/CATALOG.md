@@ -28,13 +28,14 @@ The top of a screen. brand shows the arch and the app name on the first screen; 
 
 ## AuthLayout
 
-The frame of a login: stage is the visual on top, with brand and headline over it, and children go in the panel below, straight inside. The keyboard lifts the panel and the visual gives up its space, so the form is never covered. small calms the headline, for the steps after the first. It also colors the phone's status bar, so it reads over the visual.
+The frame of a login: stage is the visual on top, with brand and headline over it, and children go in the panel below, straight inside. The panel glides to make room for the keyboard and for each step, over a visual that does not move. small calms the headline and tightens the form, for the steps after the first. Change step to go from one to the next: higher comes from the right, lower from the left. It also colors the phone's status bar, so it reads over the visual.
 
 - `children: ReactNode`
 - `stage: ReactNode`
 - `brand: string`
 - `headline?: string`
 - `small?: boolean`
+- `step?: number`
 
 ## Banner
 
@@ -48,7 +49,7 @@ A tinted card that invites somewhere. The whole card is the button. Several go i
 
 ## BottomSheet
 
-A panel that rises over the screen for one short task. actions stay pinned at the bottom. onBack puts an arrow before the title, for a task with steps; Android's own back uses it too. full is tall and edge to edge, for content that scrolls on its own.
+A panel that rises over the screen for one short task. actions stay pinned at the bottom. onBack puts an arrow before the title, for a task with steps; Android's own back uses it too. Change step to go from one to the next: higher comes from the right, lower from the left. full is tall and edge to edge, for content that scrolls on its own.
 
 - `open: boolean`
 - `title: string`
@@ -58,6 +59,7 @@ A panel that rises over the screen for one short task. actions stay pinned at th
 - `closeLabel?: string`
 - `onBack?: () => void`
 - `backLabel?: string`
+- `step?: number`
 - `full?: boolean`
 
 ## Button
@@ -104,6 +106,14 @@ The field for a one-time code: six boxes that are one real field, so the phone c
 - `onChange: (value: string) => void`
 - `error?: string`
 - `focusOnOpen?: boolean`
+
+## Cover
+
+A whole screen in front of another, like a welcome before the app. children are not there until show is false; then cover fades away over them.
+
+- `show: boolean`
+- `cover: ReactNode`
+- `children: ReactNode`
 
 ## DriftWall
 

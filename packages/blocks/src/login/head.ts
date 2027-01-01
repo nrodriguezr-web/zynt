@@ -19,6 +19,10 @@ export function headOf(s: Flow, w: LoginWords): Head {
   return heads[s.step] ?? { title: w.title };
 }
 
+const ORDER: Step[] = ['welcome', 'email', 'code', 'name', 'device'];
+/** Its place in the login, so going forward and going back do not look the same. */
+export const placeOf = (s: Flow) => Math.max(0, ORDER.indexOf(s.step));
+
 /** What went wrong and what to do next, if something did. */
 export function problemOf(s: Flow, w: LoginWords): string | undefined {
   if (!s.error) return undefined;

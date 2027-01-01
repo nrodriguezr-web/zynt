@@ -6,10 +6,10 @@ The steps of the login are the shared ones: `packages/blocks/src/login/SPEC.md`.
 
 ## Rules
 
-- R1: When I open Home, Sessions or You without an account, I see the welcome: a wall of jobs and questions on top, login below. Logging in or "Mirar primero" shows the app.
+- R1: When I open Home, Sessions or You without an account, I see the welcome: a wall of jobs and questions on top, login below. Logging in or "Mirar primero" fades it away and shows the app.
 - R2: When I book without an account, login rises as a sheet that says who the session is with. After it, Book opens.
 - R3: When I close the sheet, I am where I was. If I was already in and only an optional step was left, I stay logged in.
-- R4: When I open Book from its address without an account, I see the welcome. "Mirar primero" takes me to Home.
+- R4: When I open Book from its address without an account, I see the welcome. Logging in fades it away and shows Book. "Mirar primero" takes me to Home.
 - R5: When my phone is in Spanish I read Spanish. In any other language I read English.
 
 ## Out

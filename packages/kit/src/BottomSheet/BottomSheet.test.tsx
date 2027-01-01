@@ -1,4 +1,4 @@
-import { DeviceEventEmitter, Platform, StyleSheet } from 'react-native';
+import { Animated, DeviceEventEmitter, Platform } from 'react-native';
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
@@ -40,7 +40,12 @@ it('goes back a step from its arrow, only when there is one', async () => {
   expect(onBack).toHaveBeenCalledTimes(1);
 });
 
+const layout = (testID: string, height: number) => fireEvent(screen.getByTestId(testID), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 390, height } } });
+const settle = () => act(async () => jest.advanceTimersByTime(2000));
+
 it.each(['ios', 'android'] as const)('stays above the keyboard on %s', async (os) => {
+  const glide = jest.spyOn(Animated, 'spring');
+  const topOf = () => (glide.mock.lastCall?.[1] as { toValue: number }).toValue;
   const before = Platform.OS;
   Platform.OS = os;
   await render(
@@ -48,8 +53,30 @@ it.each(['ios', 'android'] as const)('stays above the keyboard on %s', async (os
       <Text>Contenido</Text>
     </BottomSheet>,
   );
-  await fireEvent(screen.getByTestId('sheet-lift'), 'layout', { persist: jest.fn(), nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 844 } } });
+  await layout('sheet-room', 844);
+  await layout('sheet-card', 300);
+  expect(topOf()).toBe(544);
   await act(async () => void DeviceEventEmitter.emit(os === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow', { duration: 0, easing: 'keyboard', endCoordinates: { screenX: 0, screenY: 508, width: 390, height: 336 } }));
-  expect(StyleSheet.flatten(screen.getByTestId('sheet-lift').props.style).paddingBottom).toBe(336);
+  expect(topOf()).toBe(208);
   Platform.OS = before;
+  glide.mockRestore();
+});
+
+it('slides away before it goes, and nobody can use it meanwhile', async () => {
+  jest.useFakeTimers();
+  // Like a screen that forgets what was open as soon as it closes.
+  const sheet = (open: boolean) => (
+    <BottomSheet open={open} title={open ? 'Detalle' : ''} onClose={jest.fn()}>
+      <Text>{open ? 'Contenido' : ''}</Text>
+    </BottomSheet>
+  );
+  const hidden = { includeHiddenElements: true };
+  await render(sheet(true));
+  await settle();
+  await screen.rerender(sheet(false));
+  expect(screen.queryByText('Contenido')).toBeNull();
+  for (const words of ['Detalle', 'Contenido']) expect(screen.getByText(words, hidden)).toBeTruthy();
+  await settle();
+  expect(screen.queryByText('Contenido', hidden)).toBeNull();
+  jest.useRealTimers();
 });

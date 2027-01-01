@@ -19,9 +19,10 @@ Shared by every product. Mentu is the first one to use it. The steps to build it
 - R11: When there is no connection, what I typed stays and I can try again.
 - R12: When something is loading, a second tap does nothing. Going back or closing still works, and the answer that comes later is ignored.
 - R13: When my phone is in Spanish I read Spanish. In any other language I read English.
-- R14: When I open the app without an account, I see the welcome: the product's visual on top, login below. If the product allows it, "Look around first" skips it.
-- R15: When the keyboard opens, the form stays whole and the visual shrinks or goes away.
+- R14: When I open the app without an account, I see the welcome: the product's visual on top, login below, which rises into place. If the product allows it, "Look around first" skips it.
+- R15: When the keyboard opens, the form stays whole and glides over the visual, up to the phone's clock if it has to. Android says the keyboard is there once it is open, so there the form moves right after it.
 - R16: When my phone asks for less motion, the visual stays still. The kit's `DriftWall` tests this one.
+- R20: When I go to another step, the old one fades while the new one slides in, and the panel glides to its new height. Going back slides the other way. The keyboard stays open between two steps with a field, and leaves at once when the next one has none. After the first step the form is a little tighter, so the keyboard does not change its spacing. On a wide screen the form is beside the visual: the steps fade and slide, and nothing else moves. If my phone asks for less motion, nothing glides.
 
 ## Coming in phase 3, with real accounts
 

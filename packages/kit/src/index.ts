@@ -8,6 +8,7 @@ export * from './Button/Button';
 export * from './CategoryStrip/CategoryStrip';
 export * from './Checkbox/Checkbox';
 export * from './CodeInput/CodeInput';
+export * from './Cover/Cover';
 export * from './DriftWall/DriftWall';
 export * from './EmptyState/EmptyState';
 export * from './FilterChip/FilterChip';

@@ -113,7 +113,9 @@ export function reduce(s: Flow, e: FlowEvent, config: FlowConfig): Flow {
     case 'googleOk': return signedIn(s, config, { name: e.name || s.name, email: e.email || s.email });
 
     // Code by email. One door for new and returning people.
-    case 'sendCode': return isEmail(s.email) ? call({ ...s, email: s.email.trim() }, 'sendCode') : fail(s, 'email');
+    case 'sendCode':
+      if (s.step !== 'email') return s; // the field that is leaving can still send
+      return isEmail(s.email) ? call({ ...s, email: s.email.trim() }, 'sendCode') : fail(s, 'email');
     // The old code goes, so trying again after losing the connection asks for a new one.
     case 'emailMeACode': return call({ ...s, code: '', resetting: false }, 'sendCode');
     case 'forgot': return call({ ...s, code: '', resetting: true }, 'sendCode');
@@ -125,7 +127,7 @@ export function reduce(s: Flow, e: FlowEvent, config: FlowConfig): Flow {
     case 'codeBad': return fail(s, 'code');
 
     // First name, new accounts only
-    case 'saveName': return signedIn(s, config, { name: s.name.trim() });
+    case 'saveName': return s.step !== 'name' ? s : signedIn(s, config, { name: s.name.trim() });
     case 'skipName': return signedIn(s, config, { name: '' });
 
     // Password, optional. Its two screens are not built: see PLAN.md, "Later".

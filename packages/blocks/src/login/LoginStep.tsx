@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
+import { Keyboard } from 'react-native';
 
 import { Button, CodeInput, GoogleButton, Icon, Input, Text } from '@lab/kit';
 
@@ -17,13 +18,18 @@ export interface LoginStepProps {
 }
 
 const FACE = 40;
+const FIELDS: Step[] = ['email', 'code', 'name'];
 const BODIES: Partial<Record<Step, (props: LoginStepProps) => ReactNode>> = { email: Email, code: Code, name: Name, device: Device };
 
 /** One step of the login, without its title: what people type and tap. Goes straight inside AuthLayout or BottomSheet, which space it. */
 export function LoginStep(props: LoginStepProps) {
-  const Body = BODIES[props.state.step] ?? Welcome;
-  // The key makes each step's field a new one, so it takes the keyboard from the one before.
-  return <Body key={props.state.step} {...props} />;
+  const { step } = props.state;
+  const Body = BODIES[step] ?? Welcome;
+  // The step that is leaving still has the keyboard. If this one has no field, it goes now, so the panel moves once.
+  useEffect(() => {
+    if (!FIELDS.includes(step)) Keyboard.dismiss();
+  }, [step]);
+  return <Body {...props} />;
 }
 
 function Welcome({ state: s, send, words: w, google, leave }: LoginStepProps) {

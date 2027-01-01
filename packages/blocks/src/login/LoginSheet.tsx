@@ -1,7 +1,7 @@
 import { BottomSheet, Text } from '@lab/kit';
 
 import type { LoginUser } from './flow';
-import { headOf } from './head';
+import { headOf, placeOf } from './head';
 import { LoginStep } from './LoginStep';
 import type { AuthPort, LoginSwitches } from './port';
 import { useLogin } from './use-login';
@@ -36,6 +36,7 @@ export function LoginSheet({ open, auth, switches, lang, title, onDone, onClose 
       closeLabel={words.close}
       onBack={head.back ? () => send({ type: 'back' }) : undefined}
       backLabel={head.back}
+      step={placeOf(state)}
     >
       {head.text ? <Text tone="muted">{head.text}</Text> : null}
       <LoginStep state={state} send={send} words={words} google={switches.google} leave={{ label: words.notNow, onPress: close }} />
