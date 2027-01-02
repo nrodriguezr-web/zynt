@@ -5,6 +5,7 @@ import type { MentorData } from './mentor.source';
 export interface MentorView {
   words: Words;
   name: string;
+  firstName: string;
   role: string;
   org: string;
   meta: string;
@@ -46,6 +47,7 @@ export function toMentorView({ mentor, profile, reviews, seat }: MentorData, lan
   return {
     words,
     name: mentor.name,
+    firstName: first,
     role: mentor.role[lang],
     org: mentor.org,
     meta: `${mentor.city[lang]} · ${w('years', { n: mentor.years })}`,

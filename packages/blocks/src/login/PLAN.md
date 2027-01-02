@@ -11,8 +11,8 @@ Delete this file when the last phase ends.
 | Phase | State |
 |---|---|
 | 1. Kit pieces | Built. Done when the owner has seen the pictures |
-| 2. Shared login, tried in Mentu | Next |
-| 3. Real email codes | Waiting |
+| 2. Shared login, tried in Mentu | Built. Done when the owner has tried it on a real iPhone and a real Android |
+| 3. Real email codes | Next |
 | 4. Google | Waiting |
 | 5. Face or fingerprint | Waiting |
 
@@ -53,6 +53,8 @@ Delete this file when the last phase ends.
 - Needs a yes to a package that keeps the session on the phone.
 - The owner creates Mentu's Supabase project. Both email templates, sign-up and magic link, must contain `{{ .Token }}`, or people get a link instead of a code.
 - Going back and sending again to the same email inside a minute is refused by Supabase. Today's flow would say "That didn't go through". Show the wait instead.
+- Someone can go back or close while the code is being checked. The screen ignores the late answer, but the real service may have logged them in: listen to the session, or log them out.
+- On the welcome, Android's own back button probably leaves the app instead of going back a step. In the sheet it goes back a step. Try it in phase 2 and fix it here if it bothers.
 - You is blank, and it is where people will look for Log in, Log out and Delete my account. Build those three there.
 - Before the first real person: terms and privacy pages, a second Supabase project so tests never touch real users, and a plan that does not pause after a week without use.
 - Done when a new person gets in with their own email, closes the app and is still in.

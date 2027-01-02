@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { PersonCard } from '@lab/kit';
 
+import { forget, getSession, logIn } from '../../shared/session';
 import { MentorScreen } from './MentorScreen';
 
 const mockRouter = { canGoBack: jest.fn(() => true), back: jest.fn(), replace: jest.fn(), push: jest.fn() };
@@ -12,6 +13,7 @@ const realFormat = Intl.DateTimeFormat.prototype;
 const locale = (name: string) => jest.spyOn(realFormat, 'resolvedOptions').mockReturnValue({ locale: name } as Intl.ResolvedDateTimeFormatOptions);
 const tap = (name: string | RegExp) => fireEvent.press(screen.getByRole('button', { name }));
 beforeEach(() => {
+  forget();
   jest.clearAllMocks();
   jest.useFakeTimers({ now: new Date('2026-12-30T15:00:00Z') });
   mockId = 'mariana-costa';
@@ -28,12 +30,22 @@ it('R1: starts with their card and why to trust them', async () => {
 });
 
 it('R4: my session, the price and Reservar open Book', async () => {
+  logIn({ name: 'Laura', email: 'laura@email.com' });
   await render(<MentorScreen />);
   const change = screen.getAllByRole('button', { name: 'Cambiar duración, día u hora. Ahora 30 min, Hoy · 12:00' });
   expect(change).toHaveLength(2);
   for (const button of change) await fireEvent.press(button);
   await tap('Reservar');
   expect(mockRouter.push.mock.calls).toEqual([['/book'], ['/book'], ['/book']]);
+});
+
+it('R4: without an account it asks me to log in first, saying who I book with', async () => {
+  await render(<MentorScreen />);
+  await tap('Reservar');
+  expect(mockRouter.push).not.toHaveBeenCalled();
+  expect(getSession().sheet).toMatchObject({ who: 'Mariana', open: true });
+  getSession().sheet?.then();
+  expect(mockRouter.push).toHaveBeenCalledWith('/book');
 });
 
 it('R5: Leer más shows the rest of a long story, and the path marks where they are now', async () => {
@@ -102,4 +114,11 @@ it('R12: any phone that is not in Spanish reads English', async () => {
   await render(<MentorScreen />);
   expect(screen.getByText('Your session')).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Book' })).toBeTruthy();
+});
+
+it('R13: a link straight to a mentor skips the welcome, also on the way back to Home', async () => {
+  expect(getSession().looking).toBe(false);
+  await render(<MentorScreen />);
+  expect(screen.getByText('Tu sesión')).toBeTruthy();
+  expect(getSession().looking).toBe(true);
 });

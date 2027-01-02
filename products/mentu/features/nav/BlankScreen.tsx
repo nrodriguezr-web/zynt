@@ -1,7 +1,9 @@
 import { useRouter } from 'expo-router';
+import { useEffect } from 'react';
 
 import { AppHeader, Screen } from '@lab/kit';
 
+import { lookAround } from '../../shared/session';
 import { phoneLanguage, WORDS } from '../../shared/text';
 
 export interface BlankScreenProps {
@@ -14,6 +16,8 @@ export interface BlankScreenProps {
 export function BlankScreen({ title, bar }: BlankScreenProps) {
   const router = useRouter();
   const words = WORDS[phoneLanguage()];
+  // A link can open this before the welcome. From here Home should not ask for it.
+  useEffect(() => void (bar || lookAround()), [bar]);
   // Someone who opened this address directly has nothing to go back to.
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
   return (

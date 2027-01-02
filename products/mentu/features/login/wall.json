@@ -1,0 +1,18 @@
+[
+  { "mark": "MC", "tone": "green", "en": "Assistant Brand Manager", "es": "Assistant Brand Manager" },
+  { "mark": "AC", "tone": "blue", "en": "Product Designer", "es": "Diseñador de producto" },
+  { "en": "How did you get in?", "es": "¿Cómo entraste?" },
+  { "mark": "NC", "tone": "orange", "en": "Journalist", "es": "Periodista" },
+  { "en": "Is consulting worth it?", "es": "¿Vale la pena la consultoría?" },
+  { "mark": "SS", "tone": "orange", "en": "Software Engineer", "es": "Ingeniera de software" },
+  { "mark": "TR", "tone": "aqua", "en": "Trade Analyst", "es": "Analista de comercio" },
+  { "mark": "RB", "tone": "aqua", "en": "UX Researcher", "es": "Investigador UX" },
+  { "mark": "FE", "tone": "purple", "en": "Data Scientist", "es": "Científico de datos" },
+  { "en": "What do you do all day?", "es": "¿Qué haces todo el día?" },
+  { "mark": "VM", "tone": "red", "en": "Civil Engineer", "es": "Ingeniera civil" },
+  { "en": "Would you choose it again?", "es": "¿Lo volverías a elegir?" },
+  { "mark": "LP", "tone": "yellow", "en": "Lawyer", "es": "Abogada" },
+  { "mark": "JU", "tone": "purple", "en": "Key Account Manager", "es": "Key Account Manager" },
+  { "mark": "DG", "tone": "green", "en": "Product Manager", "es": "Product Manager" },
+  { "mark": "OP", "tone": "blue", "en": "Architect", "es": "Arquitecto" }
+]
